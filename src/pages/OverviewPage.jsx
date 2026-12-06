@@ -2,14 +2,14 @@
 // (Claude Code) the other five components added in the same pattern.
 import TotalsCard from '../components/TotalsCard'
 import GoalProgress from '../components/GoalProgress'
-import MonthlyChart from '../components/MonthlyChart'
+import EmissionsChart from '../components/EmissionsChart'
 import ModeBreakdown from '../components/ModeBreakdown'
 import WhatIfPanel from '../components/WhatIfPanel'
 import RecentShipments from '../components/RecentShipments'
 import {
   totals,
   goal,
-  monthlyEmissions,
+  sampleShipments,
   modeBreakdown,
   whatIfExample,
   recentShipments,
@@ -25,7 +25,7 @@ function OverviewPage() {
         goalPercent={goal.goalPercent}
         currentPercent={goal.currentPercent}
       />
-      <MonthlyChart data={monthlyEmissions} />
+      <EmissionsChart shipments={sampleShipments} />
       <ModeBreakdown modes={modeBreakdown} />
       <WhatIfPanel
         shipmentCount={whatIfExample.shipmentCount}

@@ -51,6 +51,18 @@ export const monthlyEmissions = [
   { month: "Oct", kg: 320 },
 ]
 
+// (Claude Code) Individual sample shipments (date + kg), spread over each month
+// above, so the chart can group them by day, week, or month.
+// Each month's shipments add up exactly to that month's kg.
+const SAMPLE_DAYS = [3, 7, 12, 16, 21, 26]
+const SAMPLE_SHARES = [0.12, 0.2, 0.15, 0.18, 0.1, 0.25] // adds up to 1
+export const sampleShipments = monthlyEmissions.flatMap((m, monthIndex) =>
+  SAMPLE_DAYS.map((day, i) => ({
+    date: `2026-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+    co2eKg: Math.round(m.kg * SAMPLE_SHARES[i] * 10) / 10,
+  })),
+)
+
 // (Claude Code) Percentages from the mockup's "By shipping mode" card.
 export const modeBreakdown = [
   { mode: "Ground", percent: 62 },
