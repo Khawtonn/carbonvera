@@ -26,7 +26,7 @@ function ModeBreakdown({ modes, airShareOfShipments }) {
   const air = modes.find((m) => m.mode === 'Air')
 
   return (
-    <section>
+    <section className="card modeCard">
       <h2 className="cardTitle">By shipping mode</h2>
       <ul className="modeList">
         {modes.map((m) => (

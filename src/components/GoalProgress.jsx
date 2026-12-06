@@ -25,7 +25,7 @@
 
 function GoalProgress({ year, goalPercent, currentPercent }) {
   return (
-    <section>
+    <section className="card goalCard">
       <p className="smallLabel">{year} goal</p>
       <p className="goalText">{goalPercent}% lower per kg shipped</p>
       <progress

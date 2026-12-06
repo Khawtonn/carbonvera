@@ -34,14 +34,14 @@ function MonthlyChart({ data }) {
   const highest = Math.max(...data.map((m) => m.kg))
 
   return (
-    <section>
+    <section className="card chartCard">
       <h2 className="cardTitle">Monthly emissions (kg CO2e)</h2>
       <ResponsiveContainer width="100%" height={240}>
         <BarChart data={data}>
-          <XAxis dataKey="month" />
-          <YAxis />
+          <XAxis dataKey="month" tickLine={false} interval={0} />
+          <YAxis tickLine={false} axisLine={false} width={40} />
           <Tooltip formatter={(value) => `${value} kg`} />
-          <ReferenceLine y={average} strokeDasharray="4 4" label="Year average" />
+          <ReferenceLine y={average} stroke="#8a918c" strokeDasharray="4 4" />
           <Bar dataKey="kg" name="CO2e">
             {data.map((m) => (
               <Cell key={m.month} fill={m.kg === highest ? '#1f5c46' : '#3a8a6e'} />
@@ -49,6 +49,11 @@ function MonthlyChart({ data }) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
+      {/* Legend for the dashed line, outside the chart so it never covers a bar */}
+      <p className="chartLegend">
+        <span className="legendDash" aria-hidden="true" />
+        Year average: {Math.round(average)} kg per month
+      </p>
     </section>
   )
 }

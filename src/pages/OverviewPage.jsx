@@ -18,7 +18,7 @@ import {
 
 function OverviewPage() {
   return (
-    <main>
+    <main className="overview">
       <h1>Overview</h1>
       <TotalsCard year={totals.year} totalKg={totals.totalKg} carMiles={totals.carMiles} />
       <GoalProgress

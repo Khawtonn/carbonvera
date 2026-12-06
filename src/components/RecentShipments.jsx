@@ -27,7 +27,7 @@ import { Link } from 'react-router-dom'
 
 function RecentShipments({ shipments }) {
   return (
-    <section>
+    <section className="card recentCard">
       <div className="cardHeader">
         <h2 className="cardTitle">Recent shipments</h2>
         <Link to="/shipments">View all</Link>

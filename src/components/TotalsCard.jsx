@@ -22,7 +22,7 @@
 function TotalsCard({ year, totalKg, carMiles }) {
   // TODO: return the card JSX described above
   return (
-    <section>
+    <section className="card totalsCard">
         <p className="smallLabel">Emissions in {year}</p>
         <h2 className="bigNumber">{totalKg.toLocaleString()} kg CO2e</h2>
         <p className="normalText">About the same as an average car driving {carMiles} miles</p>

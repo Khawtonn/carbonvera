@@ -1,0 +1,361 @@
+/* (Claude Code) Layout and component styles, based on the FP1 mockup.
+   Sections follow the page from top to bottom. Colors come from index.css. */
+
+/* ---------- NavBar: green bar with the brand, then the tab row ---------- */
+
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  background: var(--green-dark);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  /* Lines the brand up with the tabs and page content on wide screens */
+  padding: 14px max(24px, calc((100% - 1120px) / 2 + 24px));
+}
+
+header nav {
+  display: flex;
+  gap: 28px;
+  padding: 0 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow-x: auto; /* tabs scroll sideways on very small phones */
+}
+
+header nav a {
+  padding: 12px 0;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+
+header nav a:hover {
+  color: var(--text);
+  border-bottom-color: var(--green);
+}
+
+/* ---------- Page container (all pages) ---------- */
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+main > h1 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+/* ---------- Overview grid ---------- */
+
+/* Phones: one column, cards stacked in page order */
+.overview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* Tablets and up: two columns like the mockup
+   (wide card on the left, narrow card on the right) */
+@media (min-width: 800px) {
+  .overview {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      'title  title'
+      'totals goal'
+      'chart  mode'
+      'whatif whatif'
+      'recent recent';
+  }
+  .overview > h1 { grid-area: title; }
+  .totalsCard    { grid-area: totals; }
+  .goalCard      { grid-area: goal; }
+  .chartCard     { grid-area: chart; }
+  .modeCard      { grid-area: mode; }
+  .whatIfPanel   { grid-area: whatif; }
+  .recentCard    { grid-area: recent; }
+}
+
+/* ---------- Shared card styles ---------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-width: 0; /* lets the chart and table shrink inside the grid */
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.smallLabel {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bigNumber {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 4px 0;
+}
+
+.normalText {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ---------- GoalProgress ---------- */
+
+.goalText {
+  font-weight: 600;
+  margin: 4px 0 10px;
+}
+
+.goalBar {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.goalBar::-webkit-progress-bar {
+  background: var(--track);
+  border-radius: 999px;
+}
+
+.goalBar::-webkit-progress-value {
+  background: var(--green);
+  border-radius: 999px;
+}
+
+.goalBar::-moz-progress-bar {
+  background: var(--green);
+  border-radius: 999px;
+}
+
+/* ---------- MonthlyChart (Recharts) ---------- */
+
+.chartCard .recharts-cartesian-axis-tick-value {
+  fill: var(--text-muted);
+  font-size: 12px;
+}
+
+.chartLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.legendDash {
+  width: 24px;
+  border-top: 2px dashed #8a918c;
+}
+
+/* Smaller month labels so all 10 fit on phones */
+@media (max-width: 500px) {
+  .chartCard .recharts-cartesian-axis-tick-value {
+    font-size: 10px;
+  }
+}
+
+/* ---------- ModeBreakdown ---------- */
+
+.modeList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.modeRow {
+  display: grid;
+  grid-template-columns: 60px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.9rem;
+}
+
+.modeBarTrack {
+  height: 14px;
+  background: var(--track);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.modeBarFill {
+  display: block;
+  height: 100%;
+  background: var(--green-dark);
+  border-radius: 4px;
+}
+
+.modeBarFill.airBar {
+  background: var(--orange);
+}
+
+.modePercent {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.modeCard .normalText {
+  font-size: 0.8rem;
+}
+
+/* ---------- WhatIfPanel ---------- */
+
+.whatIfPanel {
+  background: var(--green-light);
+  border: 1px solid #cfe3d7;
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.whatIfPanel .cardTitle {
+  margin-bottom: 0;
+}
+
+.whatIfForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.whatIfForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.whatIfForm select {
+  min-width: 150px;
+  padding: 8px 10px;
+  border: 1px solid #b9c7bf;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.whatIfForm select:disabled {
+  background: #eceae4;
+  color: var(--text-muted);
+}
+
+.whatIfForm button {
+  padding: 9px 22px;
+  border: none;
+  border-radius: 6px;
+  background: var(--green-dark);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.whatIfForm button:hover {
+  background: #174a38;
+}
+
+.whatIfResult {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.whatIfResult .bigNumber {
+  font-size: 1.4rem;
+  color: var(--green-dark);
+}
+
+.whatIfResult .normalText {
+  font-size: 0.8rem;
+}
+
+/* Wider screens: form on the left, result box on the right */
+@media (min-width: 800px) {
+  .whatIfPanel {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .whatIfPanel .cardTitle,
+  .whatIfPanel > .normalText {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- RecentShipments ---------- */
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cardHeader a {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tableScroll {
+  overflow-x: auto; /* the table scrolls sideways on phones */
+}
+
+.recentCard table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.recentCard th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.recentCard td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.recentCard tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Data source column lines up on the right, like the mockup */
+.recentCard th:last-child,
+.recentCard td:last-child {
+  text-align: right;
+  padding-right: 0;
+  color: var(--text-muted);
+}
