@@ -8,8 +8,13 @@
   --green: #3a8a6e;        /* chart bars, mode bars */
   --green-light: #e3efe8;  /* What if? panel background */
 
-  /* Highlight for air (high-emission mode) */
+  /* Highlight for the top emission mode */
   --orange: #c0652f;
+
+  /* What if? result colors (all pass WCAG AA contrast on white) */
+  --good: #1f7a4d;     /* big saving */
+  --caution: #8a5a00;  /* small saving */
+  --bad: #b3261e;      /* more emissions */
 
   /* Neutrals */
   --bg: #f4f3ee;           /* page background (warm off-white) */

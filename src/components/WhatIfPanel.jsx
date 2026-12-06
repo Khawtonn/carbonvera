@@ -30,11 +30,23 @@
 
 const MODES = ['Ground', 'Air', 'Ocean', 'Rail']
 
+// (Claude Code) Savings at or above this percentage count as a "big" saving (green).
+// Smaller savings are yellow; any increase in emissions is red.
+const BIG_SAVING_PERCENT = 25
+
 function WhatIfPanel({ shipmentCount, from, to, currentKg, newKg }) {
   // Static version: the result is calculated from the sample data.
   // Later, useState + controlled <select>s will make it interactive.
-  const savedKg = currentKg - newKg
-  const percentLower = Math.round((savedKg / currentKg) * 100)
+  // (Claude Code) Works in both directions: a cleaner mode (lower) or a dirtier one (higher).
+  const diffKg = newKg - currentKg
+  const isLower = diffKg < 0
+  const percentChange = Math.round((Math.abs(diffKg) / currentKg) * 100)
+
+  // (Claude Code) Pick the color tier for the result box
+  let tier = 'neutral'                                   // no change: grey
+  if (diffKg > 0) tier = 'worse'                         // more emissions: red
+  else if (diffKg < 0 && percentChange >= BIG_SAVING_PERCENT) tier = 'bigSaving'   // green
+  else if (diffKg < 0) tier = 'smallSaving'              // yellow
 
   return (
     <section className="whatIfPanel">
@@ -70,9 +82,25 @@ function WhatIfPanel({ shipmentCount, from, to, currentKg, newKg }) {
         <button type="button">Calculate</button>
       </div>
 
-      <div className="whatIfResult">
-        <p className="bigNumber">{savedKg.toLocaleString()} kg less</p>
-        <p className="normalText">About {percentLower}% lower. {to} usually takes longer.</p>
+      {/* (Claude Code) The percentage is the headline; kg is the supporting detail */}
+      <div className={`whatIfResult ${tier}`}>
+        <p className="bigNumber">
+          {diffKg === 0 ? (
+            'No change'
+          ) : (
+            <>
+              <span aria-hidden="true">{isLower ? '▼ ' : '▲ '}</span>
+              {percentChange}% {isLower ? 'lower' : 'higher'}
+            </>
+          )}
+        </p>
+        <p className="normalText">
+          <strong>
+            {Math.abs(diffKg).toLocaleString()} kg CO2e {isLower ? 'less' : 'more'}
+          </strong>{' '}
+          ({currentKg.toLocaleString()} → {newKg.toLocaleString()} kg)
+        </p>
+        {isLower && <p className="normalText">{to} usually takes longer.</p>}
       </div>
     </section>
   )

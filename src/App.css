@@ -312,9 +312,18 @@ main > h1 {
 }
 
 .whatIfResult .bigNumber {
-  font-size: 1.4rem;
-  color: var(--green-dark);
+  font-size: 1.75rem; /* the percentage is the headline */
+  color: var(--text);
 }
+
+.whatIfResult strong {
+  color: var(--text);
+}
+
+/* (Claude Code) Color tiers for the percentage only, chosen in WhatIfPanel.jsx */
+.whatIfResult.bigSaving .bigNumber   { color: var(--good); }
+.whatIfResult.smallSaving .bigNumber { color: var(--caution); }
+.whatIfResult.worse .bigNumber       { color: var(--bad); }
 
 .whatIfResult .normalText {
   font-size: 0.8rem;
