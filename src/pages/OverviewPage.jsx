@@ -11,7 +11,6 @@ import {
   goal,
   monthlyEmissions,
   modeBreakdown,
-  airShareOfShipments,
   whatIfExample,
   recentShipments,
 } from '../data/sampleData'
@@ -27,7 +26,7 @@ function OverviewPage() {
         currentPercent={goal.currentPercent}
       />
       <MonthlyChart data={monthlyEmissions} />
-      <ModeBreakdown modes={modeBreakdown} airShareOfShipments={airShareOfShipments} />
+      <ModeBreakdown modes={modeBreakdown} />
       <WhatIfPanel
         shipmentCount={whatIfExample.shipmentCount}
         from={whatIfExample.from}

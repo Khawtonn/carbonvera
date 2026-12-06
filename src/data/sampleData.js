@@ -58,9 +58,6 @@ export const modeBreakdown = [
   { mode: "Ocean", percent: 15 },
   { mode: "Rail", percent: 5 },
 ]
-
-// (Claude Code) For the sentence under the mode bars: "Air is 6% of shipments..."
-export const airShareOfShipments = 6
 export const whatIfExample = { shipmentCount: 6, from: "Air", to: "Ocean",
                                  currentKg: 1500, newKg: 400 }
 
