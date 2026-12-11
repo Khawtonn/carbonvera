@@ -8,13 +8,57 @@ header {
   border-bottom: 1px solid var(--border);
 }
 
-.brand {
+/* (Claude Code) Dark green bar: brand on the left, email + Sign out on the right */
+.brandBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   background: var(--green-dark);
   color: #fff;
-  font-size: 1.25rem;
-  font-weight: 700;
   /* Lines the brand up with the tabs and page content on wide screens */
   padding: 14px max(24px, calc((100% - 1120px) / 2 + 24px));
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+.accountEmail {
+  overflow: hidden;
+  text-overflow: ellipsis; /* long emails end in "…" instead of pushing the button off screen */
+  white-space: nowrap;
+}
+
+.account button {
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.account button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Hide the email on small phones so Sign out still fits */
+@media (max-width: 480px) {
+  .accountEmail {
+    display: none;
+  }
 }
 
 header nav {
@@ -439,4 +483,61 @@ main > h1 {
   text-align: right;
   padding-right: 0;
   color: var(--text-muted);
+}
+
+/* ---------- (Claude Code) Log in and Sign up pages ---------- */
+
+.authPage {
+  max-width: 400px;
+}
+
+.authPage form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.authPage label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.authPage input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #8a8f8b; /* darker than --border so the box edge passes contrast */
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.authPage button[type='submit'] {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--green-dark);
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.authPage button[type='submit']:hover {
+  background: var(--green);
+}
+
+.authPage a {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+/* Error under the form; the words carry the meaning, so it does not rely on red alone */
+.formError {
+  color: var(--bad);
+  font-weight: 600;
+  margin-bottom: 12px;
 }

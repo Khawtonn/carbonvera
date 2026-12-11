@@ -6,7 +6,7 @@ import { auth } from '../firebase'
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(""); // Suggested by Claude to show login errors on the page, not only in the console
   const navigate = useNavigate();
   
   function loginUser(e) {
@@ -24,7 +24,7 @@ function LoginPage() {
   }
 
   return (
-    <main>
+    <main className="authPage">
       <h1>Log in</h1>
       <form>
         <label htmlFor="email">Email: </label>
@@ -39,7 +39,10 @@ function LoginPage() {
           Log in
         </button>
       </form>
+      {/* Suggested by Claude to show the error on the page (Day 14 slide 12 says it "ideally should be shown to the user").
+          role="alert" makes screen readers read it out; && is a short form of Day 08 slide 11's if/else. */}
       {error && <p className="formError" role="alert">{error}</p>}
+      {/* Suggested by Claude so new users can find the Sign up page */}
       <p>New here? <Link to="/signup">Create an account</Link></p>
     </main>
   )
