@@ -2,11 +2,23 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
-import { auth } from '../firebase'
+import { auth,db } from '../firebase'
+import { collection, addDoc, query, where, getDocs } from "firebase/firestore";
+
 
 function ShipmentsPage() {
   const [user, setUser] = useState(null)
   const [checking, setChecking] = useState(true) // Suggested by Claude: true until Firebase says who is logged in, so "Please log in" does not flash on refresh
+  const [shipments, setShipments] = useState([])
+  const [product, setProduct] = useState("")
+  // (Claude Code) The other form fields, one state each, same pattern as product
+  const [date, setDate] = useState("")
+  const [supplier, setSupplier] = useState("")
+  const [mode, setMode] = useState("Ground")
+  const [weightKg, setWeightKg] = useState("")
+  const [origin, setOrigin] = useState("")
+  const [destination, setDestination] = useState("")
+  
   useEffect(()=>{
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -18,8 +30,58 @@ function ShipmentsPage() {
     })
     return unsubscribe // Suggested by Claude to stop listening when you leave this page (the slides do not do this)
   }, [])
+  
+  useEffect(() => {
+    async function getShipmentsFromDb() {
+      try {
+        const q = query(collection(db, "shipments"), where("userId", "==", user.uid));
+        const querySnapshot = await getDocs(q);
+        const fetchedShipments = querySnapshot.docs.map((shipment) => ({...shipment.data(), id: shipment.id }));
+        setShipments(fetchedShipments);
+      } catch (e) {
+        console.error("Error fetching shipments: ", e);
+      }
+    }
 
-  // Suggested by Claude: show "Loading…" while checking, then the slide's log-in check (Day 14, slide 17)
+    if (user) {
+      getShipmentsFromDb();
+    }
+  }, [user]);
+
+  async function addShipment(e) {
+    e.preventDefault();
+    if (user) {
+      try {
+        // (Claude Code) The other fields added to the same object.
+        const newData = {
+          userId: user.uid,
+          product: product,
+          date: date,
+          supplier: supplier,
+          mode: mode,
+          weightKg: Number(weightKg), // Suggested by Claude: inputs give text, so save the weight as a number for math later
+          origin: origin,
+          destination: destination,
+          co2eKg: null, // Suggested by Claude: filled in by the Carbon Interface API in the next step
+          source: "Manual",
+        }
+        const shipmentRef = await addDoc(collection(db, "shipments"), newData);
+        const newShipment = shipments.concat([{ id: shipmentRef.id, ...newData }]);
+        setShipments(newShipment);
+        setProduct("");
+        setDate("");
+        setSupplier("");
+        setMode("Ground");
+        setWeightKg("");
+        setOrigin("");
+        setDestination("");
+      } catch (e) {
+        console.error("Error adding shipment: ", e);
+      }
+    }
+  }
+
+  // Suggested by Claude: show "Loading…" while checking
   if (checking) {
     return <main><p>Loading…</p></main>
   } else if (user === null) {
@@ -28,7 +90,97 @@ function ShipmentsPage() {
     return (
       <main>
         <h1>Shipments</h1>
-        <p>The list of logged shipments and the Add shipment form will go here.</p>
+        <form onSubmit={addShipment} className="card shipmentForm">
+          <h2 className="cardTitle">Add a shipment</h2>
+          {/* (Claude Code) Each field is a label + controlled input, same pattern as Product */}
+          <div className="field">
+            <label htmlFor="date">Date</label>
+            <input value={date}
+              type="date" id="date" name="date" required
+              onChange={(e) => setDate(e.target.value)}/>
+          </div>
+          <div className="field">
+            <label htmlFor="product">Product</label>
+            <input value={product}
+              type="text" id="product" name="product" required
+              onChange={(e) => setProduct(e.target.value)}/>
+          </div>
+          <div className="field">
+            <label htmlFor="supplier">Supplier</label>
+            <input value={supplier}
+              type="text" id="supplier" name="supplier" required
+              onChange={(e) => setSupplier(e.target.value)}/>
+          </div>
+          <div className="field">
+            <label htmlFor="mode">Shipping mode</label>
+            <select value={mode}
+              id="mode" name="mode"
+              onChange={(e) => setMode(e.target.value)}>
+              <option>Ground</option>
+              <option>Air</option>
+              <option>Ocean</option>
+              <option>Rail</option>
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="weightKg">Weight (kg)</label>
+            <input value={weightKg}
+              type="number" id="weightKg" name="weightKg" min="0.1" step="0.1" required
+              onChange={(e) => setWeightKg(e.target.value)}/>
+          </div>
+          <div className="field">
+            <label htmlFor="origin">From (city)</label>
+            <input value={origin}
+              type="text" id="origin" name="origin" required
+              onChange={(e) => setOrigin(e.target.value)}/>
+          </div>
+          <div className="field">
+            <label htmlFor="destination">To (city)</label>
+            <input value={destination}
+              type="text" id="destination" name="destination" required
+              onChange={(e) => setDestination(e.target.value)}/>
+          </div>
+          <button type="submit">Add shipment</button>
+        </form>
+
+        {/* (Claude Code) The list of shipments, using the same table as RecentShipments.jsx */}
+        <section className="card">
+          <h2 className="cardTitle">Your shipments</h2>
+          {shipments.length === 0 ? (
+            <p className="normalText">No shipments yet. Add your first one above.</p>
+          ) : (
+            <div className="tableScroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Supplier</th>
+                    <th scope="col">Mode</th>
+                    <th scope="col">Weight</th>
+                    <th scope="col">Route</th>
+                    <th scope="col">CO2e</th>
+                    <th scope="col">Data source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shipments.map((s) => (
+                    <tr key={s.id}>
+                      <td>{s.date}</td>
+                      <td>{s.product}</td>
+                      <td>{s.supplier}</td>
+                      <td>{s.mode}</td>
+                      <td>{s.weightKg} kg</td>
+                      <td>{s.origin} → {s.destination}</td>
+                      <td>{s.co2eKg == null ? "Pending" : `${s.co2eKg.toFixed(1)} kg`}</td>
+                      <td>{s.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </main>
     )
   }
