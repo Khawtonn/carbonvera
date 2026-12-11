@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth,db } from '../firebase'
 import { collection, addDoc, query, where, getDocs } from "firebase/firestore";
+import { getDistanceKm, getCo2eKg } from '../utils/apis'
 
 
 function ShipmentsPage() {
@@ -52,6 +53,8 @@ function ShipmentsPage() {
     e.preventDefault();
     if (user) {
       try {
+        const distanceKm = await getDistanceKm(origin, destination)
+        const co2eKg = await getCo2eKg(Number(weightKg), distanceKm, mode)
         // (Claude Code) The other fields added to the same object.
         const newData = {
           userId: user.uid,
@@ -62,8 +65,9 @@ function ShipmentsPage() {
           weightKg: Number(weightKg), // Suggested by Claude: inputs give text, so save the weight as a number for math later
           origin: origin,
           destination: destination,
-          co2eKg: null, // Suggested by Claude: filled in by the Carbon Interface API in the next step
-          source: "Manual",
+          distanceKm: distanceKm, // from OpenRouteService (HeiGIT)
+          co2eKg: co2eKg, // from Climatiq
+          source: "Estimate",
         }
         const shipmentRef = await addDoc(collection(db, "shipments"), newData);
         const newShipment = shipments.concat([{ id: shipmentRef.id, ...newData }]);
