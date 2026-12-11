@@ -6,6 +6,8 @@ import NotFoundPage from './pages/NotFoundPage'
 import OverviewPage from './pages/OverviewPage'
 import ReportPage from './pages/ReportPage'
 import ShipmentsPage from './pages/ShipmentsPage'
+import LoginPage from './pages/LoginPage'
+import SignupPage from './pages/SignupPage'
 
 function App() {
   return (
@@ -17,6 +19,8 @@ function App() {
         <Route path="/insights" element={<InsightsPage />} />
         <Route path="/report" element={<ReportPage />} />
         <Route path="*" element={<NotFoundPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
       </Routes>
     </Router>
   )
