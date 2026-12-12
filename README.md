@@ -12,6 +12,7 @@ Small businesses (online sellers, makers, small importers) whose customers or pa
 
 - **Accounts:** sign up, log in, and sign out with Firebase Authentication. Each user only sees their own data (Firestore security rules).
 - **Shipments:** add a shipment (date, product, supplier, mode, weight, from, to). The app looks up the road distance and estimates its CO2e, then saves it to Cloud Firestore. Shipments can be deleted.
+- **CSV import** *(agentic phase)*: upload a spreadsheet or carrier report. The app matches its columns automatically (e.g. "Ship Date", "Vendor", "Weight (lbs)"), lets you fix any match, previews the rows and explains any that will be skipped. Pounds are converted to kg and carrier wording like "LTL truck" becomes "Ground". Rows that already have a CO2e value (like CarbonVera's own CSV export) are imported without any API calls.
 - **Overview:** the yearly total with an everyday comparison (car miles), progress toward a yearly goal the user can edit, an emissions chart (daily / weekly / monthly), the share of emissions by mode, and the most recent shipments.
 - **What if?:** pick a group of shipments and a different shipping mode, and see how much the emissions would change.
 - **Insights:** key findings plus breakdowns by supplier (including CO2e per kg shipped, for a fair comparison) and by mode.

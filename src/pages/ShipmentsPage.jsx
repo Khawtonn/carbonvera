@@ -5,6 +5,7 @@ import { onAuthStateChanged } from 'firebase/auth'
 import { auth,db } from '../firebase'
 import { collection, addDoc, query, where, getDocs, deleteDoc, doc } from "firebase/firestore";
 import { getDistanceKm, getCo2eKg } from '../utils/apis'
+import CsvImport from '../components/CsvImport' // (Claude Code, agentic)
 
 
 function ShipmentsPage() {
@@ -172,6 +173,9 @@ function ShipmentsPage() {
             {saving ? "Saving…" : "Add shipment"}
           </button>
         </form>
+
+        {/* (Claude Code, agentic) CSV import; new shipments are added to the table below */}
+        <CsvImport user={user} onImported={(saved) => setShipments((current) => current.concat(saved))} />
 
         {/* (Claude Code, guided mode) The list of shipments, using the same table as RecentShipments.jsx */}
         <section className="card">

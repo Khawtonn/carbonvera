@@ -729,3 +729,76 @@ main > h1 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---------- (Claude Code, agentic) CSV import ---------- */
+
+.csvImport {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets wide selects and the file input shrink on phones */
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.csvImport .cardTitle,
+.csvImport p {
+  margin: 0;
+}
+
+.importStep {
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+
+.matchGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 16px;
+}
+
+@media (min-width: 700px) {
+  .matchGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.csvImport input[type='file'] {
+  min-width: 0;
+  width: 100%;
+}
+
+.field select.unmatched {
+  border-color: var(--bad);
+  border-width: 2px;
+}
+
+.importProblems {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--caution);
+}
+
+.importActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.primaryButton {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--green-dark);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.primaryButton:hover {
+  background: var(--green);
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
