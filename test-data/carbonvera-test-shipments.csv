@@ -1,0 +1,51 @@
+Ship Date,Item Description,Vendor,Service Type,Gross Weight (lbs),Ship From,Ship To,Distance (km),CO2e (kg),PO Number
+2025-01-07,Bamboo trays,Green Fiber Ltd.,Sea Freight,2148,"Ho Chi Minh City, Vietnam","Seattle, WA",12000,629.33,PO-1000
+2025-01-28,Packaging film,Pacific Plastics,Air Freight,261,"Los Angeles, CA","Seattle, WA",1830,162.47,PO-1001
+2/12/2025,Linen tea towels,Shenzhen Textile Co.,Air Express,252,"Shenzhen, China","Seattle, WA",10400,891.48,PO-1002
+2025-02-25,Bamboo trays,Local Wood Works,FTL Truck,470,"Tacoma, WA","Seattle, WA",55,1.51,PO-1003
+3/2/2025,Ceramic mugs,Far East Pottery,Air Freight,214,"Shanghai, China","Seattle, WA",9000,655.14,PO-1004
+2025-03-24,Linen tea towels,Northwest Linen,LTL Truck,158,"Spokane, WA","Seattle, WA",450,4.14,PO-1005
+4/2/2025,Packaging film,Pacific Plastics,Air Express,228,"Los Angeles, CA","Seattle, WA",1830,141.93,PO-1006
+4/6/2025,Soy wax,Prairie Wax Co.,FTL Truck,725,"Denver, CO","Seattle, WA",2100,88.75,PO-1007
+4/16/2025,Ceramic mugs,Far East Pottery,Air Express,196,"Shanghai, China","Seattle, WA",9000,600.03,PO-1008
+2025-04-18,Ceramic mugs,Harbor Clay Co.,LTL Truck,327,"Portland, OR","Seattle, WA",280,5.34,PO-1009
+2025-05-10,Gift boxes (outbound),CarbonVera Demo Shop,FTL Truck,246,"Seattle, WA","Portland, OR",280,4.02,PO-1010
+2025-06-11,Packaging film,Pacific Plastics,Air Freight,314,"Los Angeles, CA","Seattle, WA",1830,195.46,PO-1011
+2025-06-15,Bamboo trays,Green Fiber Ltd.,Sea Freight,2050,"Ho Chi Minh City, Vietnam","Seattle, WA",12000,600.62,PO-1012
+6/24/2025,Gift boxes (outbound),CarbonVera Demo Shop,Air Express,179,"Seattle, WA","Boise, ID",800,48.71,PO-1013
+2025-07-18,Ceramic mugs,Kiln & Co,LTL Truck,370,"Chicago, IL","Seattle, WA",3300,71.17,PO-1014
+2025-08-09,Ceramic mugs,Kiln & Co,Parcel Ground,358,"Chicago, IL","Seattle, WA",3300,68.86,PO-1015
+9/11/2025,Glass jars,Clear Glass Inc.,LTL Truck,870,"Oakland, CA","Seattle, WA",1300,65.93,PO-1016
+9/19/2025,Linen tea towels,Shenzhen Textile Co.,Air Freight,207,"Shenzhen, China","Seattle, WA",10400,732.29,PO-1017
+11/19/2025,Linen tea towels,Northwest Linen,Parcel Ground,165,"Spokane, WA","Seattle, WA",450,4.33,PO-1018
+2025-11-21,Gift boxes (outbound),CarbonVera Demo Shop,Parcel Ground,166,"Seattle, WA","Portland, OR",280,2.71,PO-1019
+2025-11-28,Soy wax,Prairie Wax Co.,Parcel Ground,605,"Denver, CO","Seattle, WA",2100,74.06,PO-1020
+2025-12-01,Ceramic mugs,Harbor Clay Co.,LTL Truck,215,"Portland, OR","Seattle, WA",280,3.51,PO-1021
+2025-12-10,Ceramic mugs,Harbor Clay Co.,LTL Truck,317,"Portland, OR","Seattle, WA",280,5.17,PO-1022
+12/25/2025,Bamboo trays,Local Wood Works,Parcel Ground,187,"Tacoma, WA","Seattle, WA",55,0.6,PO-1023
+2025-12-25,Glass jars,Clear Glass Inc.,Parcel Ground,674,"Oakland, CA","Seattle, WA",1300,51.07,PO-1024
+2026-02-02,Linen tea towels,Northwest Linen,Parcel Ground,128,"Spokane, WA","Seattle, WA",450,3.36,PO-1025
+2026-02-04,Ceramic mugs,Harbor Clay Co.,Parcel Ground,372,"Portland, OR","Seattle, WA",280,6.07,PO-1026
+2026-02-14,Gift boxes (outbound),CarbonVera Demo Shop,FTL Truck,66,"Seattle, WA","Boise, ID",800,3.08,PO-1027
+2026-03-07,Ceramic mugs,Harbor Clay Co.,LTL Truck,381,"Portland, OR","Seattle, WA",280,6.22,PO-1028
+2026-03-25,Bamboo trays,Local Wood Works,LTL Truck,392,"Tacoma, WA","Seattle, WA",55,1.26,PO-1029
+4/2/2026,Glass jars,Clear Glass Inc.,Rail,1036,"Oakland, CA","Seattle, WA",1300,8.78,PO-1030
+4/4/2026,Bamboo trays,Green Fiber Ltd.,Ocean FCL,1126,"Ho Chi Minh City, Vietnam","Seattle, WA",12000,329.9,PO-1031
+2026-04-09,Ceramic mugs,Far East Pottery,Sea Freight,287,"Shanghai, China","Seattle, WA",9000,63.07,PO-1032
+2026-05-14,Packaging film,Pacific Plastics,Parcel Ground,258,"Los Angeles, CA","Seattle, WA",1830,27.52,PO-1033
+2026-05-17,Packaging film,Pacific Plastics,LTL Truck,261,"Los Angeles, CA","Seattle, WA",1830,27.84,PO-1034
+2026-05-22,Bamboo trays,Local Wood Works,Parcel Ground,178,"Tacoma, WA","Seattle, WA",55,0.57,PO-1035
+2026-06-02,Soy wax,Prairie Wax Co.,Rail,496,"Denver, CO","Seattle, WA",2100,6.79,PO-1036
+6/6/2026,Ceramic mugs,Kiln & Co,Rail,536,"Chicago, IL","Seattle, WA",3300,11.53,PO-1037
+6/16/2026,Bamboo trays,Green Fiber Ltd.,Ocean FCL,1666,"Ho Chi Minh City, Vietnam","Seattle, WA",12000,488.12,PO-1038
+2026-07-05,Soy wax,Prairie Wax Co.,Rail,554,"Denver, CO","Seattle, WA",2100,7.58,PO-1039
+2026-07-28,Ceramic mugs,Kiln & Co,Rail Intermodal,729,"Chicago, IL","Seattle, WA",3300,15.68,PO-1040
+2026-07-28,Linen tea towels,Shenzhen Textile Co.,Sea Freight,437,"Shenzhen, China","Seattle, WA",10400,110.96,PO-1041
+2026-08-05,Gift boxes (outbound),CarbonVera Demo Shop,LTL Truck,99,"Seattle, WA","Portland, OR",280,1.62,PO-1042
+2026-08-20,Packaging film,Pacific Plastics,FTL Truck,144,"Los Angeles, CA","Seattle, WA",1830,15.36,PO-1043
+2026-09-13,Linen tea towels,Northwest Linen,Parcel Ground,190,"Spokane, WA","Seattle, WA",450,4.98,PO-1044
+2026-09-14,Linen tea towels,Shenzhen Textile Co.,Sea Freight,572,"Shenzhen, China","Seattle, WA",10400,145.24,PO-1045
+2026-09-22,Gift boxes (outbound),CarbonVera Demo Shop,FTL Truck,176,"Seattle, WA","Portland, OR",280,2.87,PO-1046
+2026-10-06,Ceramic mugs,Harbor Clay Co.,Parcel Ground,239,"Portland, OR","Seattle, WA",280,3.9,PO-1047
+2026-10-09,Ceramic mugs,Far East Pottery,Sea Freight,173,"Shanghai, China","Seattle, WA",9000,38.01,PO-1048
+2026-10-18,Glass jars,Clear Glass Inc.,Rail Intermodal,645,"Oakland, CA","Seattle, WA",1300,5.47,PO-1049

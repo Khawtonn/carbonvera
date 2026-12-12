@@ -31,6 +31,12 @@ Small businesses (online sellers, makers, small importers) whose customers or pa
 - [OpenRouteService](https://openrouteservice.org) (now hosted by HeiGIT at `api.heigit.org`): city lookup and road distances
 - Playwright: automated tests
 
+### Technical design
+
+![How CarbonVera works: the React app talks to Firebase (Authentication, Firestore, Hosting) and to two web APIs (OpenRouteService for distance, Climatiq for CO2e)](docs/technical-design.png)
+
+The diagram source is [docs/technical-design.html](docs/technical-design.html) (open it in a browser). It uses the same colors and fonts as the website.
+
 ### Change from the proposal: Carbon Interface → Climatiq
 
 The proposal planned to use the Carbon Interface API. Its sign-up did not work (the confirmation email never arrived, and the resend page returned a server error), so I switched to Climatiq. Climatiq's free plan does not include its freight endpoint, so CarbonVera uses Climatiq's general estimate endpoint with official US EPA freight emission factors for each mode (truck, rail, cargo ship, air freight). OpenRouteService also moved its API to `api.heigit.org` during the project.
@@ -82,6 +88,13 @@ This runs the Playwright tests in `tests/` at desktop and phone size. They use t
 npm run build
 npx firebase-tools deploy
 ```
+
+## Test data
+
+The [`test-data`](test-data) folder has two made-up CSV files for trying the CSV import on the Shipments page:
+
+- **`carbonvera-test-shipments.csv`**: 50 shipments from a pretend Seattle shop across 2025 and 2026, with carrier-style column names (Ship Date, Vendor, Gross Weight (lbs)…), weights in pounds, and mixed date formats. CO2e and distance are already filled in (from the same EPA factors), so **importing it makes no API calls**. In 2026 several suppliers move from Air to Ocean or Rail, so CO2e per kg shipped drops about 72%, and three products come from more than one supplier for the supplier comparison.
+- **`carbonvera-test-api.csv`**: 6 rows without CO2e. 4 go through OpenRouteService and Climatiq (about 4 Climatiq calls), and 2 are broken on purpose to show the "will be skipped" messages.
 
 ## Known limitations
 
