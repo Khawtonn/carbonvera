@@ -12,8 +12,8 @@ import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db } from '../firebase'
 import { collection, query, where, getDocs } from "firebase/firestore";
-// (Claude Code) Goal and What if? still use sample data until their own steps.
-import { goal, whatIfExample } from '../data/sampleData'
+// (Claude Code) Goal still uses sample data until its own step.
+import { goal } from '../data/sampleData'
 
 // (Claude Code) Read the year once, outside the component, so it does not change between renders
 const THIS_YEAR = new Date().getFullYear()
@@ -99,13 +99,7 @@ function OverviewPage() {
         />
         <EmissionsChart shipments={validShipments} />
         <ModeBreakdown modes={modes} />
-        <WhatIfPanel
-          shipmentCount={whatIfExample.shipmentCount}
-          from={whatIfExample.from}
-          to={whatIfExample.to}
-          currentKg={whatIfExample.currentKg}
-          newKg={whatIfExample.newKg}
-        />
+        <WhatIfPanel shipments={validShipments} />
         <RecentShipments shipments={recent} />
       </main>
     )
