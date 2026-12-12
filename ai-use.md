@@ -13,7 +13,7 @@ Outside the code:
 - **FP1:** I used an AI assistant to brainstorm, compare APIs, draft the proposal outline, and create the mockup images.
 - **FP2 and FP3:** Claude helped me plan the project and draft the FP2 check-in and presentation script. It also drafted the FP3 scope-change paragraph and the extra-credit paragraph, which I rewrote in my own words.
 - **Diagram and test data:** Claude drew the technical design diagram (`docs/`) and made up the CSV test data (`test-data/`).
-- **Video:** [fill in: say whether you used AI for the video, or write "I did not use AI for the video"].
+- **Video:** I used AI to help me plan the script and decide what to show in the demo. I recorded, narrated and edited the video myself, and rewrote the script in my own words.
 
 I reviewed and tested all AI-written code myself, on localhost and on the deployed site.
 
