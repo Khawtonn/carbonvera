@@ -13,7 +13,7 @@ Outside the code:
 - **FP1:** I used an AI assistant to brainstorm, compare APIs, draft the proposal outline, and create the mockup images.
 - **FP2 and FP3:** Claude helped me plan the project and draft the FP2 check-in and presentation script. It also drafted the FP3 scope-change paragraph and the extra-credit paragraph, which I rewrote in my own words.
 - **Diagram and test data:** Claude drew the technical design diagram (`docs/`) and made up the CSV test data (`test-data/`).
-- **Video:** I used AI to help me plan the script and decide what to show in the demo. I recorded, narrated and edited the video myself, and rewrote the script in my own words.
+- **Video:** Claude helped me plan the script, and I rewrote it in my own words and recorded all of the narration myself. Claude then made the visuals: the intro, title and closing cards, and a recording of the app on the live site using a separate demo account. It also made a demo dataset so that the app's numbers match what I say, and combined my 12 voice clips and the visuals into one video. The background music is my own addition.
 
 I reviewed and tested all AI-written code myself, on localhost and on the deployed site.
 
@@ -78,6 +78,10 @@ From the start I asked Claude to guide me instead of writing the class-material 
 - AI output: Technical design diagram, CSV test data, scope-change paragraph, extra-credit paragraph (Transcript 1)
   - What I changed: I asked Claude to redraw my FP2 diagram in the website's style, with Climatiq instead of Carbon Interface. I rewrote the paragraphs in my own words before submitting.
   - How I tested it: Checked the diagram against how the app works, and used the test data to test the import.
+
+- AI output: Demo video visuals and editing (Transcript 1)
+  - What I changed: I wrote and recorded the narration myself, in 12 clips, and asked for a calm style without too much animation. After the first version, I noticed that the numbers on screen did not match what I said, because my own account had extra shipments I had entered by hand. Claude then made a demo dataset (`carbonvera-demo-video-shipments.csv`) that gives the numbers in my script, imported it into the demo account, and recorded the app again. The app calculates every number in the video from that data; nothing was typed onto the screen. I added the background music myself.
+  - How I tested it: Watched the whole video and checked that each number on screen (1,606 kg, 4,016 miles, 75%, 93%, 1,484 kg) matches my narration.
 
 ### 3. How AI helped my learning
 
