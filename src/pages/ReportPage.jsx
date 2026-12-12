@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db } from '../firebase'
 import { collection, query, where, getDocs } from "firebase/firestore";
+import CarbonPrice from '../components/CarbonPrice' // (Claude Code, agentic)
 
 const MODES = ['Ground', 'Air', 'Ocean', 'Rail']
 // (Claude Code, guided mode) Read the year once, outside the component, same as Overview
@@ -178,6 +179,9 @@ function ReportPage() {
                 </table>
               </div>
             </section>
+
+            {/* (Claude Code, agentic) Carbon price slider, labeled as an assumption */}
+            <CarbonPrice year={year} totalKg={totalKg} kgByMode={kgByMode} shipmentCount={yearShipments.length} />
 
             {/* (Claude Code, agentic) By supplier and every shipment, so the printed report is complete */}
             <section className="card">

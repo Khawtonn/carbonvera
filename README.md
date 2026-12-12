@@ -18,6 +18,7 @@ Small businesses (online sellers, makers, small importers) whose customers or pa
 - **Insights:** key findings plus breakdowns by supplier (including CO2e per kg shipped, for a fair comparison) and by mode.
 - **Compare suppliers for the same product** *(agentic phase)*: for a product bought from two or more suppliers, bars show each supplier's CO2e per kg shipped, and the app estimates how much would be saved if all of it came from the lowest-emission supplier.
 - **Report:** a yearly summary, an explanation of how each figure was calculated, and **CSV export**.
+- **Carbon price slider** *(agentic phase)*: on the Report page, choose a price per tonne of CO2e (or a preset, including the US EPA's 2023 social cost of carbon, $190) to see what the year's shipping emissions would cost in dollars, overall, per shipment and by mode. It is clearly labeled as an **assumption**, not a real bill.
 - **Printable PDF report** *(agentic phase)*: "Print / Save as PDF" turns the Report page into a clean document (no navigation or buttons, with who it was prepared for and the date). It includes tables by mode, by supplier and for every shipment, and the browser's print dialog saves it as a PDF named like `CarbonVera-2026-emissions-report.pdf`.
 - **Responsive:** works on phones and desktops. It was checked for accessibility with axe and WAVE (Day 17).
 
