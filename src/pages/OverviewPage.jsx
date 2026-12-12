@@ -120,9 +120,15 @@ function OverviewPage() {
 
   // Suggested by Claude: show "Loading…" while checking, then the slide's log-in check (Day 14, slide 17)
   if (checking) {
-    return <main><p>Loading…</p></main>
+    return <main>
+      <h1>Overview</h1>
+      <p>Loading…</p>
+      </main>
   } else if (user === null) {
-    return <main><p>Please <Link to="/login">log in</Link> to see your dashboard.</p></main>
+    return <main>
+      <h1>Overview</h1>
+      <p>Please <Link to="/login">log in</Link> to see your dashboard.</p>
+      </main>
   } else {
     return (
       <main className="overview">

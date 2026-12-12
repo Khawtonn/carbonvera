@@ -79,9 +79,16 @@ function ReportPage() {
 
   // Suggested by Claude: show "Loading…" while checking, then the slide's log-in check (Day 14, slide 17)
   if (checking) {
-    return <main><p>Loading…</p></main>
+    // (Claude Code, guided mode) <h1> added, same as Khawton's OverviewPage (Day 17, accessibility)
+    return <main>
+      <h1>Report</h1>
+      <p>Loading…</p>
+      </main>
   } else if (user === null) {
-    return <main><p>Please <Link to="/login">log in</Link> to see your report.</p></main>
+    return <main>
+      <h1>Report</h1>
+      <p>Please <Link to="/login">log in</Link> to see your report.</p>
+      </main>
   } else {
     return (
       <main className="report">

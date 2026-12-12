@@ -22,7 +22,7 @@
   --border: #e2e0d8;
   --track: #ebe9e2;        /* empty part of progress / mode bars */
   --text: #1e2a25;
-  --text-muted: #6b716d;
+  --text-muted: #5f6561; /* (Claude Code, guided mode) darkened from #6b716d so grey text passes 4.5:1 on every background (Day 17, slide 13) */
 
   --radius: 10px;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

@@ -503,7 +503,7 @@ main > h1 {
 
 .tableScroll th {
   text-align: left;
-  font-size: 0.7rem;
+  font-size: 0.8rem; /* (Claude Code, guided mode) was 0.7rem; WAVE flagged it as very small text */
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -718,4 +718,14 @@ main > h1 {
   margin: 4px 0 0;
   font-size: 1.3rem;
   font-weight: 600;
+}
+
+/* Suggested by Claude: hides text on screen but keeps it for screen readers (used for the table's "Actions" header) */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

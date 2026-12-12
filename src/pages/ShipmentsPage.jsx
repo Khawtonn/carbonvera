@@ -103,9 +103,16 @@ function ShipmentsPage() {
 
   // Suggested by Claude: show "Loading…" while checking
   if (checking) {
-    return <main><p>Loading…</p></main>
+    // (Claude Code, guided mode) <h1> added, same as Khawton's OverviewPage (Day 17, accessibility)
+    return <main>
+      <h1>Shipments</h1>
+      <p>Loading…</p>
+      </main>
   } else if (user === null) {
-    return <main><p>Please <Link to="/login">log in</Link> to see your shipments.</p></main>
+    return <main>
+      <h1>Shipments</h1>
+      <p>Please <Link to="/login">log in</Link> to see your shipments.</p>
+      </main>
   } else {
     return (
       <main>
@@ -184,7 +191,8 @@ function ShipmentsPage() {
                     <th scope="col">Route</th>
                     <th scope="col">CO2e</th>
                     <th scope="col">Data source</th>
-                    <th scope="col"></th>
+                    {/* Suggested by Claude: WAVE flagged an empty header; the text is hidden on screen but read by screen readers */}
+                    <th scope="col"><span className="visuallyHidden">Actions</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -198,7 +206,8 @@ function ShipmentsPage() {
                       <td>{s.origin} → {s.destination}</td>
                       <td>{s.co2eKg == null ? "Pending" : `${s.co2eKg.toFixed(1)} kg`}</td>
                       <td>{s.source}</td>
-                      <td><button type="button" onClick={() => deleteShipment(s.id)}>Delete</button></td>
+                      {/* Suggested by Claude: every row's button says "Delete", so aria-label tells screen reader users WHICH shipment (Day 17, Perceivable) */}
+                      <td><button type="button" onClick={() => deleteShipment(s.id)} aria-label={`Delete ${s.product} shipment from ${s.date}`}>Delete</button></td>
                     </tr>
                   ))}
                 </tbody>
