@@ -2,7 +2,87 @@
 
 A React web app that helps small businesses keep a yearly record of their shipping emissions (HCDE 438 final project, Khawton Kasetcharoenkit).
 
-<!-- Setup steps, deployed link, and API notes will be added before submission. -->
+**Live app:** https://carbonvera-aeefc.web.app
+
+## Who it is for
+
+Small businesses (online sellers, makers, small importers) whose customers or partners ask for their shipping emissions, but who have no simple way to track them.
+
+## Features
+
+- **Accounts:** sign up, log in, and sign out with Firebase Authentication. Each user only sees their own data (Firestore security rules).
+- **Shipments:** add a shipment (date, product, supplier, mode, weight, from, to). The app looks up the road distance and estimates its CO2e, then saves it to Cloud Firestore. Shipments can be deleted.
+- **Overview:** the yearly total with an everyday comparison (car miles), progress toward a yearly goal the user can edit, an emissions chart (daily / weekly / monthly), the share of emissions by mode, and the most recent shipments.
+- **What if?:** pick a group of shipments and a different shipping mode, and see how much the emissions would change.
+- **Insights:** key findings plus breakdowns by supplier (including CO2e per kg shipped, for a fair comparison) and by mode.
+- **Report:** a yearly summary, an explanation of how each figure was calculated, and **CSV export**.
+- **Responsive:** works on phones and desktops. It was checked for accessibility with axe and WAVE (Day 17).
+
+## Built with
+
+- React 19 + Vite, React Router, Recharts (charts), date-fns (dates)
+- Firebase: Authentication, Cloud Firestore, Hosting
+- [Climatiq API](https://www.climatiq.io): CO2e estimates using US EPA freight emission factors
+- [OpenRouteService](https://openrouteservice.org) (now hosted by HeiGIT at `api.heigit.org`): city lookup and road distances
+- Playwright: automated tests
+
+### Change from the proposal: Carbon Interface → Climatiq
+
+The proposal planned to use the Carbon Interface API. Its sign-up did not work (the confirmation email never arrived, and the resend page returned a server error), so I switched to Climatiq. Climatiq's free plan does not include its freight endpoint, so CarbonVera uses Climatiq's general estimate endpoint with official US EPA freight emission factors for each mode (truck, rail, cargo ship, air freight). OpenRouteService also moved its API to `api.heigit.org` during the project.
+
+## Run it locally
+
+1. Install [Node.js](https://nodejs.org), then install the packages:
+   ```
+   npm install
+   ```
+2. Copy `.env.example` to `.env` and fill in your own keys (the file says where to get each one):
+   - a Firebase web app config (with Authentication → Email/Password and Cloud Firestore turned on)
+   - a Climatiq API key
+   - an OpenRouteService (HeiGIT) API key
+3. Start the app:
+   ```
+   npm run dev
+   ```
+   Then open http://localhost:5173.
+
+### Firestore security rules
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /shipments/{shipment} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+    match /goals/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+### Tests
+
+```
+npm test
+```
+
+This runs the Playwright tests in `tests/` at desktop and phone size. They use the installed Google Chrome app (`channel: 'chrome'` in `playwright.config.js`).
+
+### Deploy
+
+```
+npm run build
+npx firebase-tools deploy
+```
+
+## Known limitations
+
+- **API keys in the browser:** Vite builds the `.env` values into the public JavaScript. The Firebase config is meant to be public, because the security rules protect the data. The Climatiq and OpenRouteService keys can be seen by anyone who opens the site, though, and could use up their free quotas. A real product would call these APIs from a server (for example, a Cloud Function).
+- **Estimates, not measurements:** CO2e is weight × distance × an average EPA factor for the mode. Routes that cross an ocean use the straight-line distance.
+- **City names:** the distance comes from the first match for each city name, so a vague name (e.g. "Portland") may pick the wrong city. Adding the state or country helps.
 
 ## How AI was used, and what the code labels mean
 

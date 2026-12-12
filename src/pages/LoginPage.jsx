@@ -19,6 +19,7 @@ function LoginPage() {
     .catch((error) => {
       const errorCode = error.code;
       const errorMessage = error.message;
+      console.error(errorCode, errorMessage); // (Claude Code, guided mode) logs the details, same as SignupPage (Day 14, slide 12)
       setError("Wrong email or password.")
     });
   }
