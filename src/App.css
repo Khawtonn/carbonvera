@@ -200,6 +200,50 @@ main > h1 {
   border-radius: 999px;
 }
 
+/* (Claude Code) Goal edit form and small text-style buttons */
+.goalForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.goalForm label {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.goalForm input {
+  width: 5rem;
+  padding: 6px 8px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.goalForm button[type="submit"] {
+  padding: 6px 14px;
+  font: inherit;
+  color: #fff;
+  background: var(--green-dark);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.linkButton {
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--green-dark); /* darker green passes the 4.5:1 text contrast check */
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* ---------- EmissionsChart (Recharts) ---------- */
 
 .chartCard .recharts-cartesian-axis-tick-value {

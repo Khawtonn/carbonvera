@@ -11,9 +11,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db } from '../firebase'
-import { collection, query, where, getDocs } from "firebase/firestore";
-// (Claude Code) Goal still uses sample data until its own step.
-import { goal } from '../data/sampleData'
+import { collection, query, where, getDocs, doc, getDoc, setDoc } from "firebase/firestore";
 
 // (Claude Code) Read the year once, outside the component, so it does not change between renders
 const THIS_YEAR = new Date().getFullYear()
@@ -22,6 +20,7 @@ function OverviewPage() {
   const [user, setUser] = useState(null)
   const [checking, setChecking] = useState(true) // Suggested by Claude: true until Firebase says who is logged in, so "Please log in" does not flash on refresh
   const [shipments, setShipments] = useState([])
+  const [goalPercent, setGoalPercent] = useState(10) // (Claude Code) 10% until the user saves their own goal
   useEffect(()=>{
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -45,10 +44,35 @@ function OverviewPage() {
         console.error("Error fetching shipments: ", e);
       }
     }
+    // (Claude Code) Load this user's saved goal, if they have one.
+    // Suggested by Claude: getDoc reads ONE document by its id (here the user's uid),
+    // so each user has exactly one goal. The slides only cover getDocs for many documents.
+    async function getGoalFromDb() {
+      try {
+        const goalSnap = await getDoc(doc(db, "goals", user.uid));
+        if (goalSnap.exists()) {
+          setGoalPercent(goalSnap.data().percent);
+        }
+      } catch (e) {
+        console.error("Error fetching goal: ", e);
+      }
+    }
     if (user) {
       getShipmentsFromDb();
+      getGoalFromDb();
     }
   }, [user]);
+
+  async function saveGoal(newPercent) {
+    try {
+      await setDoc( doc(db, "goals", user.uid), {
+        percent: newPercent, userId: user.uid
+      })
+      setGoalPercent(newPercent)
+    } catch (e) {
+      console.error("Error saving goal: ", e);
+    }
+  }
 
   // Total CO2e of all shipments (loop written by Khawton)
   let totalKg = 0
@@ -72,6 +96,24 @@ function OverviewPage() {
   // (Claude Code) Chart and table only use shipments that have a date and a CO2e.
   const validShipments = shipments.filter((s) => s.date && s.co2eKg != null)
 
+  // (Claude Code) Goal progress: compare CO2e per kg shipped this year with last year.
+  // "Per kg shipped" means shipping more does not count against you, only shipping dirtier.
+  function kgCo2ePerKgShipped(year) {
+    let co2e = 0
+    let weight = 0
+    for (const s of validShipments) {
+      if (s.date.startsWith(String(year))) {
+        co2e = co2e + s.co2eKg
+        weight = weight + s.weightKg
+      }
+    }
+    return weight > 0 ? co2e / weight : null // null = no shipments that year
+  }
+  const thisYear = kgCo2ePerKgShipped(THIS_YEAR)
+  const lastYear = kgCo2ePerKgShipped(THIS_YEAR - 1)
+  const currentPercent =
+    thisYear != null && lastYear != null ? Math.round(((lastYear - thisYear) / lastYear) * 100) : null
+
   // (Claude Code) Newest 3 shipments for the Recent table.
   // Suggested by Claude: the dates are "YYYY-MM-DD" text, so localeCompare sorts them by date.
   const recent = [...validShipments].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
@@ -93,9 +135,10 @@ function OverviewPage() {
         )}
         <TotalsCard year={THIS_YEAR} totalKg={Math.round(totalKg)} carMiles={carMiles} />
         <GoalProgress
-          year={goal.year}
-          goalPercent={goal.goalPercent}
-          currentPercent={goal.currentPercent}
+          year={THIS_YEAR}
+          goalPercent={goalPercent}
+          currentPercent={currentPercent}
+          onSave={saveGoal}
         />
         <EmissionsChart shipments={validShipments} />
         <ModeBreakdown modes={modes} />
