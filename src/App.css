@@ -653,3 +653,69 @@ main > h1 {
   padding-left: 1.2rem;
   line-height: 1.6;
 }
+
+/* ---------- (Claude Code) Report page ---------- */
+
+.report {
+  display: grid;
+  gap: 16px;
+}
+
+.reportHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reportHeader h1 {
+  margin: 0;
+}
+
+.reportActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reportActions select {
+  padding: 8px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.reportActions button {
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--green-dark);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reportActions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reportSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.reportSummary dt {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.reportSummary dd {
+  margin: 4px 0 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
