@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth,db } from '../firebase'
-import { collection, addDoc, query, where, getDocs } from "firebase/firestore";
+import { collection, addDoc, query, where, getDocs, deleteDoc, doc } from "firebase/firestore";
 import { getDistanceKm, getCo2eKg } from '../utils/apis'
 
 
@@ -19,6 +19,8 @@ function ShipmentsPage() {
   const [weightKg, setWeightKg] = useState("")
   const [origin, setOrigin] = useState("")
   const [destination, setDestination] = useState("")
+  const [saving, setSaving] = useState(false)
+  const [formError, setFormError] = useState("");
   
   useEffect(()=>{
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -51,7 +53,9 @@ function ShipmentsPage() {
 
   async function addShipment(e) {
     e.preventDefault();
+    setFormError("")
     if (user) {
+      setSaving(true)
       try {
         const distanceKm = await getDistanceKm(origin, destination)
         const co2eKg = await getCo2eKg(Number(weightKg), distanceKm, mode)
@@ -81,7 +85,19 @@ function ShipmentsPage() {
         setDestination("");
       } catch (e) {
         console.error("Error adding shipment: ", e);
+        setFormError("Couldn't calculate CO2e. Check if you entered valid city name(s) and try again.")
       }
+      setSaving(false)
+    }
+  }
+
+  async function deleteShipment(id) {
+    try {
+      await deleteDoc(doc(db, "shipments", id));
+      const remaining = shipments.filter((s) => s.id !== id);
+      setShipments(remaining)
+    } catch (e) {
+      console.error("Error deleting shipment: ", e);
     }
   }
 
@@ -144,7 +160,10 @@ function ShipmentsPage() {
               type="text" id="destination" name="destination" required
               onChange={(e) => setDestination(e.target.value)}/>
           </div>
-          <button type="submit">Add shipment</button>
+          {formError && <p className="formError" role="alert">{formError}</p>}
+          <button type="submit" disabled={saving}>
+            {saving ? "Saving…" : "Add shipment"}
+          </button>
         </form>
 
         {/* (Claude Code) The list of shipments, using the same table as RecentShipments.jsx */}
@@ -165,6 +184,7 @@ function ShipmentsPage() {
                     <th scope="col">Route</th>
                     <th scope="col">CO2e</th>
                     <th scope="col">Data source</th>
+                    <th scope="col"></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -178,6 +198,7 @@ function ShipmentsPage() {
                       <td>{s.origin} → {s.destination}</td>
                       <td>{s.co2eKg == null ? "Pending" : `${s.co2eKg.toFixed(1)} kg`}</td>
                       <td>{s.source}</td>
+                      <td><button type="button" onClick={() => deleteShipment(s.id)}>Delete</button></td>
                     </tr>
                   ))}
                 </tbody>
