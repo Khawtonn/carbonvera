@@ -802,3 +802,84 @@ main > h1 {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* ---------- (Claude Code, agentic) Compare suppliers for the same product ---------- */
+
+.compareHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.compareSelect {
+  min-width: 220px;
+}
+
+.supplierCompare .cardSubtitle {
+  margin-top: 8px;
+}
+
+.compareList {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.compareRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+@media (min-width: 700px) {
+  .compareRow {
+    grid-template-columns: minmax(180px, 1.2fr) 2fr 80px;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.compareName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.compareMeta {
+  width: 100%;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.bestRow .compareName,
+.bestRow .compareValue {
+  font-weight: 700; /* not color alone: the lowest row is also bold and has a badge */
+}
+
+.bestBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--green-dark);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.modeBarFill.otherBar {
+  background: var(--orange);
+}
+
+.compareValue {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.compareResult {
+  margin: 0 0 6px;
+}

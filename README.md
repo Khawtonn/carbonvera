@@ -16,6 +16,7 @@ Small businesses (online sellers, makers, small importers) whose customers or pa
 - **Overview:** the yearly total with an everyday comparison (car miles), progress toward a yearly goal the user can edit, an emissions chart (daily / weekly / monthly), the share of emissions by mode, and the most recent shipments.
 - **What if?:** pick a group of shipments and a different shipping mode, and see how much the emissions would change.
 - **Insights:** key findings plus breakdowns by supplier (including CO2e per kg shipped, for a fair comparison) and by mode.
+- **Compare suppliers for the same product** *(agentic phase)*: for a product bought from two or more suppliers, bars show each supplier's CO2e per kg shipped, and the app estimates how much would be saved if all of it came from the lowest-emission supplier.
 - **Report:** a yearly summary, an explanation of how each figure was calculated, and **CSV export**.
 - **Responsive:** works on phones and desktops. It was checked for accessibility with axe and WAVE (Day 17).
 

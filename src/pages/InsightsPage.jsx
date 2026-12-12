@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db } from '../firebase'
 import { collection, query, where, getDocs } from "firebase/firestore";
+import SupplierComparison from '../components/SupplierComparison' // (Claude Code, agentic)
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -169,6 +170,9 @@ function InsightsPage() {
             </table>
           </div>
         </section>
+
+        {/* (Claude Code, agentic) Same product, different suppliers */}
+        <SupplierComparison shipments={validShipments} />
 
         <section className="card">
           <h2 className="cardTitle">By shipping mode</h2>
