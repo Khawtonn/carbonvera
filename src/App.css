@@ -1,4 +1,4 @@
-/* (Claude Code) Layout and component styles, based on the FP1 mockup.
+/* (Claude Code, guided mode) Layout and component styles, based on the FP1 mockup.
    Sections follow the page from top to bottom. Colors come from index.css. */
 
 /* ---------- NavBar: green bar with the brand, then the tab row ---------- */
@@ -8,7 +8,7 @@ header {
   border-bottom: 1px solid var(--border);
 }
 
-/* (Claude Code) Dark green bar: brand on the left, email + Sign out on the right */
+/* (Claude Code, guided mode) Dark green bar: brand on the left, email + Sign out on the right */
 .brandBar {
   display: flex;
   align-items: center;
@@ -84,7 +84,7 @@ header nav a:hover {
   border-bottom-color: var(--green);
 }
 
-/* (Claude Code) The tab for the page you are on (NavLink adds class="active") */
+/* (Claude Code, guided mode) The tab for the page you are on (NavLink adds class="active") */
 header nav a.active {
   color: var(--green-dark);
   border-bottom-color: var(--green-dark);
@@ -200,7 +200,7 @@ main > h1 {
   border-radius: 999px;
 }
 
-/* (Claude Code) Goal edit form and small text-style buttons */
+/* (Claude Code, guided mode) Goal edit form and small text-style buttons */
 .goalForm {
   display: flex;
   flex-wrap: wrap;
@@ -272,7 +272,7 @@ main > h1 {
   }
 }
 
-/* (Claude Code) Daily / Weekly / Monthly switch */
+/* (Claude Code, guided mode) Daily / Weekly / Monthly switch */
 .chartHeader {
   flex-wrap: wrap;
   gap: 8px 16px;
@@ -456,7 +456,7 @@ main > h1 {
   color: var(--text);
 }
 
-/* (Claude Code) Color tiers for the percentage only, chosen in WhatIfPanel.jsx */
+/* (Claude Code, guided mode) Color tiers for the percentage only, chosen in WhatIfPanel.jsx */
 .whatIfResult.bigSaving .bigNumber   { color: var(--good); }
 .whatIfResult.smallSaving .bigNumber { color: var(--caution); }
 .whatIfResult.worse .bigNumber       { color: var(--bad); }
@@ -529,7 +529,7 @@ main > h1 {
   color: var(--text-muted);
 }
 
-/* ---------- (Claude Code) Log in and Sign up pages ---------- */
+/* ---------- (Claude Code, guided mode) Log in and Sign up pages ---------- */
 
 .authPage {
   max-width: 400px;
@@ -586,7 +586,7 @@ main > h1 {
   margin-bottom: 12px;
 }
 
-/* ---------- (Claude Code) Shipments page: Add a shipment form ---------- */
+/* ---------- (Claude Code, guided mode) Shipments page: Add a shipment form ---------- */
 
 .shipmentForm {
   display: grid;
@@ -641,7 +641,7 @@ main > h1 {
   background: var(--green);
 }
 
-/* ---------- (Claude Code) Insights page ---------- */
+/* ---------- (Claude Code, guided mode) Insights page ---------- */
 
 .insights {
   display: grid;
@@ -654,7 +654,7 @@ main > h1 {
   line-height: 1.6;
 }
 
-/* ---------- (Claude Code) Report page ---------- */
+/* ---------- (Claude Code, guided mode) Report page ---------- */
 
 .report {
   display: grid;

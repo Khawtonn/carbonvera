@@ -1,5 +1,5 @@
-// (Claude Code) Log-in check copied from Khawton's OverviewPage.jsx (Day 14, slide 17).
-// (Claude Code) Shipment loading copied from Khawton's getShipmentsFromDb (Day 15, slides 12-13).
+// (Claude Code, guided mode) Log-in check copied from Khawton's OverviewPage.jsx (Day 14, slide 17).
+// (Claude Code, guided mode) Shipment loading copied from Khawton's getShipmentsFromDb (Day 15, slides 12-13).
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
@@ -40,7 +40,7 @@ function InsightsPage() {
     }
   }, [user]);
 
-  // (Claude Code) Only shipments with a CO2e count, same as Overview
+  // (Claude Code, guided mode) Only shipments with a CO2e count, same as Overview
   const validShipments = shipments.filter((s) => s.date && s.co2eKg != null)
   let totalKg = 0
   for (const s of validShipments) {
@@ -48,7 +48,7 @@ function InsightsPage() {
   }
 
   // ---------- By supplier ----------
-  // Group the shipments by supplier (written by Khawton, fixed with Claude Code)
+  // Group the shipments by supplier (written by Khawton, fixed with Claude Code, guided mode)
   const bySupplier = {}
   for (const s of validShipments) {
     if (!bySupplier[s.supplier]) {
@@ -58,7 +58,7 @@ function InsightsPage() {
     bySupplier[s.supplier].co2eKg = bySupplier[s.supplier].co2eKg + s.co2eKg
     bySupplier[s.supplier].weightKg = bySupplier[s.supplier].weightKg + s.weightKg
   }
-  // (Claude Code) Turn the groups into rows, biggest emitter first
+  // (Claude Code, guided mode) Turn the groups into rows, biggest emitter first
   const supplierRows = Object.keys(bySupplier)
     .map((name) => ({
       name: name,
@@ -68,7 +68,7 @@ function InsightsPage() {
     }))
     .sort((a, b) => b.co2eKg - a.co2eKg)
 
-  // ---------- (Claude Code) By mode: share of shipments vs share of emissions ----------
+  // ---------- (Claude Code, guided mode) By mode: share of shipments vs share of emissions ----------
   const byMode = {}
   for (const s of validShipments) {
     if (!byMode[s.mode]) {
@@ -85,7 +85,7 @@ function InsightsPage() {
     }))
     .sort((a, b) => b.emissionShare - a.emissionShare)
 
-  // ---------- (Claude Code) By month: the highest month ----------
+  // ---------- (Claude Code, guided mode) By month: the highest month ----------
   const byMonth = {}
   for (const s of validShipments) {
     const month = s.date.slice(0, 7) // "2026-05"
@@ -93,7 +93,7 @@ function InsightsPage() {
   }
   const topMonth = Object.keys(byMonth).sort((a, b) => byMonth[b] - byMonth[a])[0]
 
-  // ---------- (Claude Code) Key findings, written as sentences ----------
+  // ---------- (Claude Code, guided mode) Key findings, written as sentences ----------
   const findings = []
   if (modeRows.length > 0) {
     const m = modeRows[0]

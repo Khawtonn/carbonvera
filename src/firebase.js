@@ -1,5 +1,5 @@
 // Firebase setup: one place that connects the app to the CarbonVera Firebase project.
-// (Claude Code) Based on the config snippet from the Firebase console.
+// (Claude Code, guided mode) Based on the config snippet from the Firebase console.
 // Suggested by Claude to keep the keys out of GitHub: the values come from .env
 // (not committed). This is Vite's version of the process.env idea in Day 16, slide 15:
 // Vite only exposes variables that start with VITE_, through import.meta.env.

@@ -1,4 +1,4 @@
-// (Claude Code) Skeleton, comments, and component code written by Claude Code,
+// (Claude Code, guided mode) Skeleton, comments, and component code written by Claude Code,
 // following the pattern of Khawton's TotalsCard component.
 
 /*

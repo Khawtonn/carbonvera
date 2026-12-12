@@ -1,4 +1,4 @@
-// (Claude Code) Log-in check copied from Khawton's OverviewPage.jsx (Day 14, slide 17).
+// (Claude Code, guided mode) Log-in check copied from Khawton's OverviewPage.jsx (Day 14, slide 17).
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
@@ -12,7 +12,7 @@ function ShipmentsPage() {
   const [checking, setChecking] = useState(true) // Suggested by Claude: true until Firebase says who is logged in, so "Please log in" does not flash on refresh
   const [shipments, setShipments] = useState([])
   const [product, setProduct] = useState("")
-  // (Claude Code) The other form fields, one state each, same pattern as product
+  // (Claude Code, guided mode) The other form fields, one state each, same pattern as product
   const [date, setDate] = useState("")
   const [supplier, setSupplier] = useState("")
   const [mode, setMode] = useState("Ground")
@@ -59,7 +59,7 @@ function ShipmentsPage() {
       try {
         const distanceKm = await getDistanceKm(origin, destination)
         const co2eKg = await getCo2eKg(Number(weightKg), distanceKm, mode)
-        // (Claude Code) The other fields added to the same object.
+        // (Claude Code, guided mode) The other fields added to the same object.
         const newData = {
           userId: user.uid,
           product: product,
@@ -112,7 +112,7 @@ function ShipmentsPage() {
         <h1>Shipments</h1>
         <form onSubmit={addShipment} className="card shipmentForm">
           <h2 className="cardTitle">Add a shipment</h2>
-          {/* (Claude Code) Each field is a label + controlled input, same pattern as Product */}
+          {/* (Claude Code, guided mode) Each field is a label + controlled input, same pattern as Product */}
           <div className="field">
             <label htmlFor="date">Date</label>
             <input value={date}
@@ -166,7 +166,7 @@ function ShipmentsPage() {
           </button>
         </form>
 
-        {/* (Claude Code) The list of shipments, using the same table as RecentShipments.jsx */}
+        {/* (Claude Code, guided mode) The list of shipments, using the same table as RecentShipments.jsx */}
         <section className="card">
           <h2 className="cardTitle">Your shipments</h2>
           {shipments.length === 0 ? (

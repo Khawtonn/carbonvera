@@ -1,4 +1,4 @@
-// (Claude Code) Groups shipments into chart bars by day, week, or month.
+// (Claude Code, guided mode) Groups shipments into chart bars by day, week, or month.
 // Works the same for sample data now and Firestore shipments later:
 // each shipment only needs a `date` ("2026-10-28") and `co2eKg`.
 import {

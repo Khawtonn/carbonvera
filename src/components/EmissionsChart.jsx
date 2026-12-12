@@ -1,4 +1,4 @@
-// (Claude Code) Skeleton, comments, and component code written by Claude Code,
+// (Claude Code, guided mode) Skeleton, comments, and component code written by Claude Code,
 // following the pattern of Khawton's TotalsCard component.
 
 /*
@@ -35,7 +35,7 @@ function EmissionsChart({ shipments }) {
   // Read today's date once, when the chart first appears (not on every render)
   const [today] = useState(() => new Date())
 
-  // (Claude Code) Real data now, so the chart ends at today.
+  // (Claude Code, guided mode) Real data now, so the chart ends at today.
   const endDate = today
 
   // Early in the year (e.g. January) there is only one month of data,

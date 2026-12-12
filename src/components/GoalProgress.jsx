@@ -1,4 +1,4 @@
-// (Claude Code) Skeleton, comments, and component code written by Claude Code,
+// (Claude Code, guided mode) Skeleton, comments, and component code written by Claude Code,
 // following the pattern of Khawton's TotalsCard component.
 
 /*
@@ -23,7 +23,7 @@
       for screen readers, or add role="progressbar" with aria-valuenow/max to a <div>.
 */
 
-// (Claude Code) Interactive version: shows real progress and lets the user change the goal.
+// (Claude Code, guided mode) Interactive version: shows real progress and lets the user change the goal.
 import { useState } from 'react'
 
 function GoalProgress({ year, goalPercent, currentPercent, onSave }) {
@@ -62,7 +62,7 @@ function GoalProgress({ year, goalPercent, currentPercent, onSave }) {
       )}
 
       {currentPercent == null ? (
-        // (Claude Code) Progress needs last year to compare with
+        // (Claude Code, guided mode) Progress needs last year to compare with
         <p className="normalText">Add shipments from {year - 1} and {year} to see your progress.</p>
       ) : (
         <>

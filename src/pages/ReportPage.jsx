@@ -1,5 +1,5 @@
-// (Claude Code) Log-in check copied from Khawton's OverviewPage.jsx (Day 14, slide 17).
-// (Claude Code) Shipment loading copied from Khawton's getShipmentsFromDb (Day 15, slides 12-13).
+// (Claude Code, guided mode) Log-in check copied from Khawton's OverviewPage.jsx (Day 14, slide 17).
+// (Claude Code, guided mode) Shipment loading copied from Khawton's getShipmentsFromDb (Day 15, slides 12-13).
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
@@ -7,7 +7,7 @@ import { auth, db } from '../firebase'
 import { collection, query, where, getDocs } from "firebase/firestore";
 
 const MODES = ['Ground', 'Air', 'Ocean', 'Rail']
-// (Claude Code) Read the year once, outside the component, same as Overview
+// (Claude Code, guided mode) Read the year once, outside the component, same as Overview
 const THIS_YEAR = String(new Date().getFullYear())
 
 function ReportPage() {
@@ -43,7 +43,7 @@ function ReportPage() {
     }
   }, [user]);
 
-  // (Claude Code) Only this year's shipments that have a CO2e, oldest first
+  // (Claude Code, guided mode) Only this year's shipments that have a CO2e, oldest first
   const validShipments = shipments.filter((s) => s.date && s.co2eKg != null)
   const years = [...new Set(validShipments.map((s) => s.date.slice(0, 4)))].sort().reverse()
   if (!years.includes(year)) years.unshift(year)
@@ -51,7 +51,7 @@ function ReportPage() {
     .filter((s) => s.date.startsWith(year))
     .sort((a, b) => a.date.localeCompare(b.date))
 
-  // (Claude Code) Year totals, the same loop pattern as Overview
+  // (Claude Code, guided mode) Year totals, the same loop pattern as Overview
   let totalKg = 0
   let totalWeightKg = 0
   const kgByMode = { Ground: 0, Air: 0, Ocean: 0, Rail: 0 }
@@ -140,7 +140,7 @@ function ReportPage() {
               </div>
             </section>
 
-            {/* (Claude Code) "How each figure was calculated", promised in the FP1 proposal */}
+            {/* (Claude Code, guided mode) "How each figure was calculated", promised in the FP1 proposal */}
             <section className="card">
               <h2 className="cardTitle">How these figures were calculated</h2>
               <ul className="findingsList">

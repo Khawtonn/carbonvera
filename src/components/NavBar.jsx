@@ -1,4 +1,4 @@
-// (Claude Code) Log-in check copied from OverviewPage.jsx (Day 14, slide 17) and a Sign out button (Day 14, slide 18).
+// (Claude Code, guided mode) Log-in check copied from OverviewPage.jsx (Day 14, slide 17) and a Sign out button (Day 14, slide 18).
 // Suggested by Claude to highlight the current page's tab: NavLink (not in the slides) works like Link,
 // but adds class="active" and aria-current="page" to the link for the page you are on.
 import { useState, useEffect } from 'react'

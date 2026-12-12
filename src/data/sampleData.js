@@ -1,4 +1,4 @@
-// Skeleton and comments created with help from Claude Code; data to be filled in by Khawton.
+// Skeleton and comments created with help from Claude Code (guided mode); data to be filled in by Khawton.
 
 /*
   Hard-coded SAMPLE data copied from the FP1 mockup.
@@ -28,7 +28,7 @@
       -> RecentShipments
 */
 
-// EXAMPLE (written by Claude Code): the data for TotalsCard.
+// EXAMPLE (written by Claude Code, guided mode): the data for TotalsCard.
 // `export const` lets other files import it by name:
 //   import { totals } from '../data/sampleData'
 export const totals = { year: 2026, totalKg: 3620, carMiles: 9000 }
@@ -36,7 +36,7 @@ export const totals = { year: 2026, totalKg: 3620, carMiles: 9000 }
 // TODO (Khawton): add goal, monthlyEmissions, modeBreakdown, whatIfExample,
 // and recentShipments below, following the same pattern.
 export const goal = { year: 2026, goalPercent: 10, currentPercent: 8 }
-// (Claude Code) Made-up values shaped like the mockup's bars; May is the highest.
+// (Claude Code, guided mode) Made-up values shaped like the mockup's bars; May is the highest.
 // They add up to 3,620 so they match totals.totalKg.
 export const monthlyEmissions = [
   { month: "Jan", kg: 330 },
@@ -51,7 +51,7 @@ export const monthlyEmissions = [
   { month: "Oct", kg: 320 },
 ]
 
-// (Claude Code) Individual sample shipments (date + kg), spread over each month
+// (Claude Code, guided mode) Individual sample shipments (date + kg), spread over each month
 // above, so the chart can group them by day, week, or month.
 // Each month's shipments add up exactly to that month's kg.
 const SAMPLE_DAYS = [3, 7, 12, 16, 21, 26]
@@ -63,7 +63,7 @@ export const sampleShipments = monthlyEmissions.flatMap((m, monthIndex) =>
   })),
 )
 
-// (Claude Code) Percentages from the mockup's "By shipping mode" card.
+// (Claude Code, guided mode) Percentages from the mockup's "By shipping mode" card.
 export const modeBreakdown = [
   { mode: "Ground", percent: 62 },
   { mode: "Air", percent: 18 },
@@ -73,7 +73,7 @@ export const modeBreakdown = [
 export const whatIfExample = { shipmentCount: 6, from: "Air", to: "Ocean",
                                  currentKg: 1500, newKg: 400 }
 
-// (Claude Code) The three rows from the mockup's "Recent shipments" table.
+// (Claude Code, guided mode) The three rows from the mockup's "Recent shipments" table.
 export const recentShipments = [
   { id: 1, date: "10/28", product: "Ceramic mugs", supplier: "Harbor Clay Co.",
     mode: "Ground", co2eKg: 18.4, source: "Estimate" },

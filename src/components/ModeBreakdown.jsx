@@ -1,4 +1,4 @@
-// (Claude Code) Skeleton, comments, and component code written by Claude Code,
+// (Claude Code, guided mode) Skeleton, comments, and component code written by Claude Code,
 // following the pattern of Khawton's TotalsCard component.
 
 /*
@@ -22,7 +22,7 @@
 */
 
 function ModeBreakdown({ modes }) {
-  // (Claude Code) Find the mode with the LARGEST share of emissions.
+  // (Claude Code, guided mode) Find the mode with the LARGEST share of emissions.
   // It gets the orange highlight, so it changes automatically with the data.
   const top =
     modes.length > 0

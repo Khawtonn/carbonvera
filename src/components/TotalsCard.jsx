@@ -1,4 +1,4 @@
-// Skeleton and comments created with help from Claude Code; component code to be written by Khawton.
+// Skeleton and comments created with help from Claude Code (guided mode); component code to be written by Khawton.
 
 /*
   MOCKUP: top-left card on the Overview page

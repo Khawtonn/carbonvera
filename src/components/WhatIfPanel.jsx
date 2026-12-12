@@ -3,11 +3,11 @@ import { getCo2eKg } from '../utils/apis'
 
 const MODES = ['Ground', 'Air', 'Ocean', 'Rail']
 
-// (Claude Code) Savings at or above this percentage count as a "big" saving (green).
+// (Claude Code, guided mode) Savings at or above this percentage count as a "big" saving (green).
 // Smaller savings are yellow; any increase in emissions is red.
 const BIG_SAVING_PERCENT = 25
 
-// (Claude Code) Interactive version: the user picks shipments by mode and a new mode,
+// (Claude Code, guided mode) Interactive version: the user picks shipments by mode and a new mode,
 // and Calculate asks Climatiq (getCo2eKg) what those shipments would emit.
 function WhatIfPanel({ shipments }) {
   const [fromMode, setFromMode] = useState("Air")
@@ -15,7 +15,7 @@ function WhatIfPanel({ shipments }) {
   const [result, setResult] = useState(null) // { currentKg, newKg, to } after Calculate
   const [calculating, setCalculating] = useState(false)
 
-  // (Claude Code) How many shipments use each mode, for the "Shipments" dropdown
+  // (Claude Code, guided mode) How many shipments use each mode, for the "Shipments" dropdown
   const countByMode = {}
   for (const s of shipments) {
     countByMode[s.mode] = (countByMode[s.mode] || 0) + 1
@@ -87,14 +87,14 @@ function WhatIfPanel({ shipments }) {
   )
 }
 
-// (Claude Code) The result box, moved out of WhatIfPanel unchanged so it only shows after Calculate.
+// (Claude Code, guided mode) The result box, moved out of WhatIfPanel unchanged so it only shows after Calculate.
 function WhatIfResult({ currentKg, newKg, to }) {
-  // (Claude Code) Works in both directions: a cleaner mode (lower) or a dirtier one (higher).
+  // (Claude Code, guided mode) Works in both directions: a cleaner mode (lower) or a dirtier one (higher).
   const diffKg = Math.round((newKg - currentKg) * 10) / 10 // one decimal place, so small shipments still show a change
   const isLower = diffKg < 0
   const percentChange = Math.round((Math.abs(newKg - currentKg) / currentKg) * 100)
 
-  // (Claude Code) Pick the color tier for the result box
+  // (Claude Code, guided mode) Pick the color tier for the result box
   let tier = 'neutral'                                   // no change: grey
   if (diffKg > 0) tier = 'worse'                         // more emissions: red
   else if (diffKg < 0 && percentChange >= BIG_SAVING_PERCENT) tier = 'bigSaving'   // green

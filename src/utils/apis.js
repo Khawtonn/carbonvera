@@ -1,5 +1,5 @@
 // API calls for CarbonVera. getCoordinates written by Khawton;
-// (Claude Code) getDistanceKm and getCo2eKg added in the same pattern.
+// (Claude Code, guided mode) getDistanceKm and getCo2eKg added in the same pattern.
 const ORS_KEY = import.meta.env.VITE_ORS_API_KEY
 const CLIMATIQ_KEY = import.meta.env.VITE_CLIMATIQ_API_KEY
 

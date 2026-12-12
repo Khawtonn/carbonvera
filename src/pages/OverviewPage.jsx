@@ -1,5 +1,5 @@
 // Overview page: TotalsCard usage and the log-in check written by Khawton;
-// (Claude Code) the other five components added in the same pattern,
+// (Claude Code, guided mode) the other five components added in the same pattern,
 // plus the 'checking' state and unsubscribe in the log-in check.
 import TotalsCard from '../components/TotalsCard'
 import GoalProgress from '../components/GoalProgress'
@@ -13,14 +13,14 @@ import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db } from '../firebase'
 import { collection, query, where, getDocs, doc, getDoc, setDoc } from "firebase/firestore";
 
-// (Claude Code) Read the year once, outside the component, so it does not change between renders
+// (Claude Code, guided mode) Read the year once, outside the component, so it does not change between renders
 const THIS_YEAR = new Date().getFullYear()
 
 function OverviewPage() {
   const [user, setUser] = useState(null)
   const [checking, setChecking] = useState(true) // Suggested by Claude: true until Firebase says who is logged in, so "Please log in" does not flash on refresh
   const [shipments, setShipments] = useState([])
-  const [goalPercent, setGoalPercent] = useState(10) // (Claude Code) 10% until the user saves their own goal
+  const [goalPercent, setGoalPercent] = useState(10) // (Claude Code, guided mode) 10% until the user saves their own goal
   useEffect(()=>{
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -44,7 +44,7 @@ function OverviewPage() {
         console.error("Error fetching shipments: ", e);
       }
     }
-    // (Claude Code) Load this user's saved goal, if they have one.
+    // (Claude Code, guided mode) Load this user's saved goal, if they have one.
     // Suggested by Claude: getDoc reads ONE document by its id (here the user's uid),
     // so each user has exactly one goal. The slides only cover getDocs for many documents.
     async function getGoalFromDb() {
@@ -80,10 +80,10 @@ function OverviewPage() {
     totalKg = totalKg + (s.co2eKg || 0)
   }
 
-  // (Claude Code) Car comparison: the US EPA says an average car emits about 0.4 kg CO2 per mile.
+  // (Claude Code, guided mode) Car comparison: the US EPA says an average car emits about 0.4 kg CO2 per mile.
   const carMiles = Math.round(totalKg / 0.4)
 
-  // (Claude Code) Share by mode: the same loop as above, but adding into one total per mode.
+  // (Claude Code, guided mode) Share by mode: the same loop as above, but adding into one total per mode.
   const kgByMode = { Ground: 0, Air: 0, Ocean: 0, Rail: 0 }
   for (const s of shipments) {
     kgByMode[s.mode] = kgByMode[s.mode] + (s.co2eKg || 0)
@@ -93,10 +93,10 @@ function OverviewPage() {
     percent: totalKg > 0 ? Math.round((kgByMode[mode] / totalKg) * 100) : 0,
   }))
 
-  // (Claude Code) Chart and table only use shipments that have a date and a CO2e.
+  // (Claude Code, guided mode) Chart and table only use shipments that have a date and a CO2e.
   const validShipments = shipments.filter((s) => s.date && s.co2eKg != null)
 
-  // (Claude Code) Goal progress: compare CO2e per kg shipped this year with last year.
+  // (Claude Code, guided mode) Goal progress: compare CO2e per kg shipped this year with last year.
   // "Per kg shipped" means shipping more does not count against you, only shipping dirtier.
   function kgCo2ePerKgShipped(year) {
     let co2e = 0
@@ -114,7 +114,7 @@ function OverviewPage() {
   const currentPercent =
     thisYear != null && lastYear != null ? Math.round(((lastYear - thisYear) / lastYear) * 100) : null
 
-  // (Claude Code) Newest 3 shipments for the Recent table.
+  // (Claude Code, guided mode) Newest 3 shipments for the Recent table.
   // Suggested by Claude: the dates are "YYYY-MM-DD" text, so localeCompare sorts them by date.
   const recent = [...validShipments].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
 
@@ -127,7 +127,7 @@ function OverviewPage() {
     return (
       <main className="overview">
         <h1>Overview</h1>
-        {/* (Claude Code) Empty state for a new account with no shipments yet */}
+        {/* (Claude Code, guided mode) Empty state for a new account with no shipments yet */}
         {validShipments.length === 0 && (
           <p className="normalText">
             No shipments yet. <Link to="/shipments">Add your first shipment</Link> to see your emissions here.
