@@ -41,10 +41,16 @@
   box-sizing: border-box;
 }
 
+/* (Claude Code, agentic) changed: bigger text everywhere. 112.5% = 18px in most browsers, and as a
+   percentage it still grows if the user sets a larger default size. Every size written in rem scales with it. */
+html {
+  font-size: 112.5%;
+}
+
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--text);
   background: var(--bg);

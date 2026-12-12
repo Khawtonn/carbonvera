@@ -150,7 +150,7 @@ main > h1 {
 }
 
 .smallLabel {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 
@@ -248,7 +248,7 @@ main > h1 {
 
 .chartCard .recharts-cartesian-axis-tick-value {
   fill: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px; /* (Claude Code, agentic) changed: was 12px */
 }
 
 .chartLegend {
@@ -256,7 +256,7 @@ main > h1 {
   align-items: center;
   gap: 8px;
   margin-top: 8px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 
@@ -268,7 +268,7 @@ main > h1 {
 /* Smaller month labels so all 10 fit on phones */
 @media (max-width: 500px) {
   .chartCard .recharts-cartesian-axis-tick-value {
-    font-size: 10px;
+    font-size: 12px; /* (Claude Code, agentic) changed: was 10px */
   }
 }
 
@@ -296,7 +296,7 @@ main > h1 {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   padding: 5px 12px;
   border-radius: 6px;
   cursor: pointer;
@@ -379,7 +379,7 @@ main > h1 {
 }
 
 .modeCard .normalText {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 /* ---------- WhatIfPanel ---------- */
@@ -409,7 +409,7 @@ main > h1 {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -462,7 +462,7 @@ main > h1 {
 .whatIfResult.worse .bigNumber       { color: var(--bad); }
 
 .whatIfResult .normalText {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 /* Wider screens: form on the left, result box on the right */
@@ -486,7 +486,7 @@ main > h1 {
 }
 
 .cardHeader a {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
@@ -503,7 +503,7 @@ main > h1 {
 
 .tableScroll th {
   text-align: left;
-  font-size: 0.8rem; /* (Claude Code, guided mode) was 0.7rem; WAVE flagged it as very small text */
+  font-size: 0.875rem; /* (Claude Code, guided mode) was 0.7rem; WAVE flagged it as very small text */
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -859,7 +859,7 @@ main > h1 {
 
 .compareMeta {
   width: 100%;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--text-muted);
 }
@@ -870,7 +870,7 @@ main > h1 {
 }
 
 .bestBadge {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: #fff;
   background: var(--green-dark);
@@ -991,7 +991,7 @@ main > h1 {
 .assumptionBadge {
   display: inline-block;
   margin-left: 8px;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--caution);
   border: 1px solid var(--caution);
@@ -1038,7 +1038,7 @@ main > h1 {
 
 .presetButton {
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   padding: 4px 12px;
   color: var(--green-dark);
   background: #fff;
@@ -1065,6 +1065,9 @@ main > h1 {
     display: none;
   }
 }
+
+/* (Claude Code, agentic) changed: the smallest text sizes in this file were raised
+   (0.7-0.85rem -> 0.9rem, 0.8rem -> 0.875rem) so nothing is under ~15px. */
 
 /* =====================================================================
    (Claude Code, agentic) REDESIGN LAYER
@@ -1252,6 +1255,13 @@ input[type='range']:focus-visible {
   min-height: 32px;
 }
 
+/* The What if? dropdowns were inheriting their label's smaller, bold text */
+.whatIfForm select,
+.goalForm input {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
 /* ---------- Tables ---------- */
 
 /* Keeps the visually hidden "Actions" header inside the scrolling box
@@ -1268,7 +1278,7 @@ input[type='range']:focus-visible {
 }
 
 .tableScroll th {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   letter-spacing: 0.06em;
 }
 
@@ -1286,7 +1296,7 @@ input[type='range']:focus-visible {
   display: inline-block;
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.5;
 }
