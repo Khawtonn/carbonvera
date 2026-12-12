@@ -640,3 +640,16 @@ main > h1 {
 .shipmentForm button:hover {
   background: var(--green);
 }
+
+/* ---------- (Claude Code) Insights page ---------- */
+
+.insights {
+  display: grid;
+  gap: 16px;
+}
+
+.findingsList {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+}
