@@ -74,9 +74,13 @@ function OverviewPage() {
     }
   }
 
-  // Total CO2e of all shipments (loop written by Khawton)
+  // (Claude Code, agentic) changed: the totals card says "Emissions in <this year>", so the total and the
+  // mode shares now only count this year's shipments (they used to add every year together)
+  const thisYearShipments = shipments.filter((s) => s.date && s.date.startsWith(String(THIS_YEAR)))
+
+  // Total CO2e of this year's shipments (loop written by Khawton)
   let totalKg = 0
-  for (const s of shipments) {
+  for (const s of thisYearShipments) {
     totalKg = totalKg + (s.co2eKg || 0)
   }
 
@@ -85,7 +89,7 @@ function OverviewPage() {
 
   // (Claude Code, guided mode) Share by mode: the same loop as above, but adding into one total per mode.
   const kgByMode = { Ground: 0, Air: 0, Ocean: 0, Rail: 0 }
-  for (const s of shipments) {
+  for (const s of thisYearShipments) {
     kgByMode[s.mode] = kgByMode[s.mode] + (s.co2eKg || 0)
   }
   const modes = Object.keys(kgByMode).map((mode) => ({
@@ -147,7 +151,7 @@ function OverviewPage() {
           onSave={saveGoal}
         />
         <EmissionsChart shipments={validShipments} />
-        <ModeBreakdown modes={modes} />
+        <ModeBreakdown modes={modes} year={THIS_YEAR} />
         <WhatIfPanel shipments={validShipments} />
         <RecentShipments shipments={recent} />
       </main>

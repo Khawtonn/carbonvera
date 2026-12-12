@@ -21,7 +21,7 @@
     - Simple HTML bars are fine here; no need for Recharts.
 */
 
-function ModeBreakdown({ modes }) {
+function ModeBreakdown({ modes, year }) {
   // (Claude Code, guided mode) Find the mode with the LARGEST share of emissions.
   // It gets the orange highlight, so it changes automatically with the data.
   const top =
@@ -31,7 +31,8 @@ function ModeBreakdown({ modes }) {
 
   return (
     <section className="card modeCard">
-      <h2 className="cardTitle">Share of emissions by shipping mode</h2>
+      {/* (Claude Code, agentic) changed: title names the year, since only this year's shipments are counted */}
+      <h2 className="cardTitle">Share of {year ? `${year} ` : ''}emissions by shipping mode</h2>
       <p className="smallLabel cardSubtitle">
         Each bar shows how much of your total CO2e comes from that mode.
       </p>
