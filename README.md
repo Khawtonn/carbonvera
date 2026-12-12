@@ -18,6 +18,7 @@ Small businesses (online sellers, makers, small importers) whose customers or pa
 - **Insights:** key findings plus breakdowns by supplier (including CO2e per kg shipped, for a fair comparison) and by mode.
 - **Compare suppliers for the same product** *(agentic phase)*: for a product bought from two or more suppliers, bars show each supplier's CO2e per kg shipped, and the app estimates how much would be saved if all of it came from the lowest-emission supplier.
 - **Report:** a yearly summary, an explanation of how each figure was calculated, and **CSV export**.
+- **Printable PDF report** *(agentic phase)*: "Print / Save as PDF" turns the Report page into a clean document (no navigation or buttons, with who it was prepared for and the date). It includes tables by mode, by supplier and for every shipment, and the browser's print dialog saves it as a PDF named like `CarbonVera-2026-emissions-report.pdf`.
 - **Responsive:** works on phones and desktops. It was checked for accessibility with axe and WAVE (Day 17).
 
 ## Built with

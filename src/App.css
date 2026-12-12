@@ -697,6 +697,13 @@ main > h1 {
   cursor: pointer;
 }
 
+.reportActions button + button {
+  background: #fff;
+  color: var(--green-dark);
+  border: 2px solid var(--green-dark);
+  padding: 6px 14px;
+}
+
 .reportActions button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -882,4 +889,89 @@ main > h1 {
 
 .compareResult {
   margin: 0 0 6px;
+}
+
+/* ---------- (Claude Code, agentic) Printable report ---------- */
+
+.reportMeta {
+  margin: -8px 0 0;
+}
+
+.reportActions {
+  flex-wrap: wrap;
+}
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body {
+    background: #fff;
+    font-size: 10pt;
+  }
+
+  /* Hide the site header, tabs, and the report's buttons and year picker */
+  header,
+  .reportActions {
+    display: none !important;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .report {
+    gap: 10px;
+  }
+
+  .report h1 {
+    font-size: 18pt;
+  }
+
+  .card {
+    border: 1px solid #ccc;
+    box-shadow: none;
+    padding: 10px 12px;
+    break-inside: avoid;
+  }
+
+  /* Long tables may split across pages, but their header repeats on each page */
+  .card:has(.reportShipments) {
+    break-inside: auto;
+  }
+
+  .tableScroll {
+    overflow: visible;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  .tableScroll th,
+  .tableScroll td {
+    padding: 4px 8px 4px 0;
+  }
+
+  /* The 9-column shipments table needs smaller text to fit the page width */
+  .tableScroll .reportShipments {
+    font-size: 8pt;
+    white-space: normal; /* on paper long routes wrap instead of running off the page */
+  }
+
+  .tableScroll .reportShipments th {
+    font-size: 7pt;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }

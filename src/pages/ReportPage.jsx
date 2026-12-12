@@ -9,6 +9,8 @@ import { collection, query, where, getDocs } from "firebase/firestore";
 const MODES = ['Ground', 'Air', 'Ocean', 'Rail']
 // (Claude Code, guided mode) Read the year once, outside the component, same as Overview
 const THIS_YEAR = String(new Date().getFullYear())
+// (Claude Code, agentic) Today's date for the report header, e.g. "December 11, 2026"
+const GENERATED_ON = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 
 function ReportPage() {
   const [user, setUser] = useState(null)
@@ -77,6 +79,28 @@ function ReportPage() {
     URL.revokeObjectURL(link.href)
   }
 
+  // (Claude Code, agentic) Printable PDF report (FP1 stretch goal 3). The browser's print dialog can
+  // "Save as PDF"; the @media print rules in App.css hide the navigation and buttons.
+  // The page title becomes the suggested PDF file name, so it is changed just while printing.
+  function printReport() {
+    const oldTitle = document.title
+    document.title = `CarbonVera-${year}-emissions-report`
+    window.print()
+    document.title = oldTitle
+  }
+
+  // (Claude Code, agentic) By supplier, for the printed report
+  const bySupplier = {}
+  for (const s of yearShipments) {
+    if (!bySupplier[s.supplier]) bySupplier[s.supplier] = { count: 0, weightKg: 0, co2eKg: 0 }
+    bySupplier[s.supplier].count += 1
+    bySupplier[s.supplier].weightKg += s.weightKg
+    bySupplier[s.supplier].co2eKg += s.co2eKg
+  }
+  const supplierRows = Object.keys(bySupplier)
+    .map((name) => ({ name, ...bySupplier[name] }))
+    .sort((a, b) => b.co2eKg - a.co2eKg)
+
   // Suggested by Claude: show "Loading…" while checking, then the slide's log-in check (Day 14, slide 17)
   if (checking) {
     // (Claude Code, guided mode) <h1> added, same as Khawton's OverviewPage (Day 17, accessibility)
@@ -104,8 +128,16 @@ function ReportPage() {
             <button type="button" onClick={downloadCsv} disabled={yearShipments.length === 0}>
               Export CSV
             </button>
+            {/* (Claude Code, agentic) */}
+            <button type="button" onClick={printReport} disabled={yearShipments.length === 0}>
+              Print / Save as PDF
+            </button>
           </div>
         </div>
+        {/* (Claude Code, agentic) Who and when, so a printed copy explains itself */}
+        <p className="smallLabel reportMeta">
+          Prepared for {user.email} · Generated {GENERATED_ON} with CarbonVera
+        </p>
 
         {yearShipments.length === 0 ? (
           <p className="normalText">
@@ -140,6 +172,71 @@ function ReportPage() {
                         <td>{mode}</td>
                         <td>{kgByMode[mode].toFixed(1)} kg</td>
                         <td>{totalKg > 0 ? Math.round((kgByMode[mode] / totalKg) * 100) : 0}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* (Claude Code, agentic) By supplier and every shipment, so the printed report is complete */}
+            <section className="card">
+              <h2 className="cardTitle">By supplier</h2>
+              <div className="tableScroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Supplier</th>
+                      <th scope="col">Shipments</th>
+                      <th scope="col">Weight</th>
+                      <th scope="col">CO2e</th>
+                      <th scope="col">CO2e per kg shipped</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {supplierRows.map((row) => (
+                      <tr key={row.name}>
+                        <td>{row.name}</td>
+                        <td>{row.count}</td>
+                        <td>{row.weightKg.toLocaleString()} kg</td>
+                        <td>{row.co2eKg.toFixed(1)} kg</td>
+                        <td>{(row.co2eKg / row.weightKg).toFixed(3)} kg</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section className="card">
+              <h2 className="cardTitle">All shipments in {year}</h2>
+              <div className="tableScroll">
+                <table className="reportShipments">
+                  <thead>
+                    <tr>
+                      <th scope="col">Date</th>
+                      <th scope="col">Product</th>
+                      <th scope="col">Supplier</th>
+                      <th scope="col">Mode</th>
+                      <th scope="col">Weight</th>
+                      <th scope="col">Route</th>
+                      <th scope="col">Distance</th>
+                      <th scope="col">CO2e</th>
+                      <th scope="col">Source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {yearShipments.map((s) => (
+                      <tr key={s.id}>
+                        <td>{s.date}</td>
+                        <td>{s.product}</td>
+                        <td>{s.supplier}</td>
+                        <td>{s.mode}</td>
+                        <td>{s.weightKg} kg</td>
+                        <td>{s.origin} → {s.destination}</td>
+                        <td>{s.distanceKm != null ? `${Math.round(s.distanceKm).toLocaleString()} km` : '—'}</td>
+                        <td>{s.co2eKg.toFixed(1)} kg</td>
+                        <td>{s.source}</td>
                       </tr>
                     ))}
                   </tbody>
