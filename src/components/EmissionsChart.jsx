@@ -29,22 +29,14 @@
 
 import { useState } from 'react'
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, ReferenceLine, Cell } from 'recharts'
-import { parseISO } from 'date-fns'
 import { PERIODS, emissionsByPeriod } from '../utils/emissionsByPeriod'
 
 function EmissionsChart({ shipments }) {
   // Read today's date once, when the chart first appears (not on every render)
   const [today] = useState(() => new Date())
 
-  // (Claude Code) The chart ends at the latest shipment in the sample data.
-  // With real data, end at today instead: const endDate = today
-  const endDate =
-    shipments.length > 0
-      ? shipments.reduce((latest, s) => {
-          const d = parseISO(s.date)
-          return d > latest ? d : latest
-        }, parseISO(shipments[0].date))
-      : today
+  // (Claude Code) Real data now, so the chart ends at today.
+  const endDate = today
 
   // Early in the year (e.g. January) there is only one month of data,
   // so start on Weekly; otherwise start on Monthly like the mockup.
