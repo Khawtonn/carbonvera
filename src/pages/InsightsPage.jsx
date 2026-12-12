@@ -147,7 +147,7 @@ function InsightsPage() {
           <p className="smallLabel cardSubtitle">
             "Per kg shipped" lets you compare suppliers fairly, even if you buy more from one of them.
           </p>
-          <div className="tableScroll">
+          <div className="tableScroll" tabIndex={0} role="region" aria-label="Emissions by supplier (table)">
             <table>
               <thead>
                 <tr>
@@ -176,7 +176,7 @@ function InsightsPage() {
 
         <section className="card">
           <h2 className="cardTitle">By shipping mode</h2>
-          <div className="tableScroll">
+          <div className="tableScroll" tabIndex={0} role="region" aria-label="Share of shipments and emissions by mode (table)">
             <table>
               <thead>
                 <tr>

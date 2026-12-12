@@ -87,12 +87,12 @@ function EmissionsChart({ shipments }) {
             formatter={(value) => [`${value} kg`, 'CO2e']}
             labelFormatter={(label, payload) => payload?.[0]?.payload.fullLabel ?? label}
           />
-          <ReferenceLine y={average} stroke="#8a918c" strokeDasharray="4 4" />
+          <ReferenceLine y={average} stroke="#6b7a73" strokeDasharray="4 4" />
           <Bar dataKey="kg" name="CO2e">
             {data.map((d) => (
               <Cell
                 key={d.fullLabel}
-                fill={highest > 0 && d.kg === highest ? '#1f5c46' : '#3a8a6e'}
+                fill={highest > 0 && d.kg === highest ? '#065f46' : '#059669'}
               />
             ))}
           </Bar>

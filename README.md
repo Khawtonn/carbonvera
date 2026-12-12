@@ -20,6 +20,7 @@ Small businesses (online sellers, makers, small importers) whose customers or pa
 - **Report:** a yearly summary, an explanation of how each figure was calculated, and **CSV export**.
 - **Carbon price slider** *(agentic phase)*: on the Report page, choose a price per tonne of CO2e (or a preset, including the US EPA's 2023 social cost of carbon, $190) to see what the year's shipping emissions would cost in dollars, overall, per shipment and by mode. It is clearly labeled as an **assumption**, not a real bill.
 - **Printable PDF report** *(agentic phase)*: "Print / Save as PDF" turns the Report page into a clean document (no navigation or buttons, with who it was prepared for and the date). It includes tables by mode, by supplier and for every shipment, and the browser's print dialog saves it as a PDF named like `CarbonVera-2026-emissions-report.pdf`.
+- **Redesign** *(agentic phase)*: a design system from the ui-ux-pro-max skill ("data-dense dashboard" style, a Climate Tech green palette adjusted so every text color passes WCAG AA, Lexend + Source Sans 3 fonts). It adds a leaf logo, pill tabs with 44px touch targets, card shadows, color-coded mode chips, red-outlined Delete buttons, keyboard-scrollable tables, and support for "reduce motion".
 - **Responsive:** works on phones and desktops. It was checked for accessibility with axe and WAVE (Day 17).
 
 ## Built with

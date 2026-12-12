@@ -1065,3 +1065,307 @@ main > h1 {
     display: none;
   }
 }
+
+/* =====================================================================
+   (Claude Code, agentic) REDESIGN LAYER
+   Design direction from the ui-ux-pro-max skill: "data-dense dashboard"
+   style, Climate Tech green palette, Lexend + Source Sans 3 fonts.
+   These rules come last, so they restyle the earlier sections without
+   changing how any page works.
+   ===================================================================== */
+
+/* ---------- Type ---------- */
+
+h1,
+h2,
+h3,
+.brand,
+.cardTitle,
+.bigNumber {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+main > h1,
+.reportHeader h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.cardTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.bigNumber {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalsCard .bigNumber {
+  font-size: 2.5rem;
+  color: var(--green-dark);
+}
+
+/* Numbers line up in columns */
+td,
+.num,
+.modePercent,
+.compareValue,
+.reportSummary dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Header ---------- */
+
+.brandBar {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.brandIcon {
+  flex: none;
+  color: #a7f3d0; /* light mint on the dark bar (decorative) */
+}
+
+.account button {
+  min-height: 36px;
+  border-radius: 8px;
+}
+
+header nav {
+  gap: 8px;
+}
+
+/* Tabs: larger hit area (44px tall) with a pill highlight */
+header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  margin: 6px 0;
+  border-bottom: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+header nav a:hover {
+  background: var(--track);
+  color: var(--text);
+}
+
+header nav a.active {
+  background: var(--green-light);
+  color: var(--green-dark);
+  box-shadow: inset 0 -3px 0 var(--green-dark); /* not color alone: the active tab is also underlined */
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.overview,
+.insights,
+.report {
+  gap: 20px;
+}
+
+.whatIfPanel {
+  border: 1px solid #a7f3d0;
+  border-radius: var(--radius);
+}
+
+/* ---------- Buttons and inputs ---------- */
+
+.shipmentForm button,
+.authPage button[type='submit'],
+.primaryButton,
+.reportActions button,
+.whatIfForm button,
+.goalForm button[type='submit'] {
+  min-height: 44px;
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+
+.shipmentForm button:hover,
+.authPage button[type='submit']:hover,
+.primaryButton:hover,
+.whatIfForm button:hover:not(:disabled) {
+  background: var(--green-darker);
+}
+
+.reportActions button + button:hover:not(:disabled) {
+  background: var(--green-light);
+}
+
+.field input,
+.field select,
+.authPage input,
+.whatIfForm select,
+.reportActions select {
+  min-height: 44px;
+  border-radius: 8px;
+  border-color: #7c8a84; /* 3.4:1 against white, so the box edge is visible */
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.authPage input:focus-visible,
+input[type='range']:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.dangerButton {
+  min-height: 36px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bad);
+  background: #fff;
+  border: 1px solid #f1b9b9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.dangerButton:hover {
+  background: #fef2f2;
+  border-color: var(--bad);
+}
+
+.linkButton {
+  min-height: 32px;
+}
+
+/* ---------- Tables ---------- */
+
+/* Keeps the visually hidden "Actions" header inside the scrolling box
+   (without this it stretched the Shipments page to 887px on phones).
+   (Claude Code, agentic) changed: also focusable, so keyboard users can scroll wide tables */
+.tableScroll {
+  position: relative;
+  border-radius: 4px;
+}
+
+.tableScroll:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.tableScroll th {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.tableScroll tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.tableScroll tbody tr:hover {
+  background: #f7faf8;
+}
+
+/* Mode and data-source chips: the text names the mode, the color is extra */
+.modeChip,
+.sourceChip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.modeChip {
+  color: var(--green-dark);
+  background: var(--green-light);
+}
+
+.modeChip.modeAir {
+  color: #9a3412;
+  background: #fff1e6;
+}
+
+.modeChip.modeOcean {
+  color: #1e40af;
+  background: #eef4ff;
+}
+
+.modeChip.modeRail {
+  color: #5b21b6;
+  background: #f3efff;
+}
+
+.sourceChip {
+  font-weight: 400;
+  color: var(--text-muted);
+  background: #f0f4f2;
+}
+
+/* ---------- Charts and bars ---------- */
+
+.modeBarTrack,
+.goalBar {
+  border-radius: 999px;
+}
+
+.modeBarFill {
+  border-radius: 999px;
+}
+
+/* ---------- Phones: tighter header and page padding ---------- */
+
+@media (max-width: 480px) {
+  header nav {
+    gap: 2px;
+    padding: 0 12px;
+  }
+  header nav a {
+    padding: 0 10px;
+  }
+  main {
+    padding: 20px 16px;
+  }
+  .card {
+    padding: 18px;
+  }
+}
+
+/* ---------- Motion: respect "reduce motion" settings ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+@media print {
+  .card {
+    box-shadow: none;
+  }
+  .modeChip,
+  .sourceChip {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-weight: 400;
+  }
+}

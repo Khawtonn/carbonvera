@@ -174,7 +174,7 @@ function CsvImport({ user, onImported }) {
                 </ul>
               )}
               {ready.length > 0 && (
-                <div className="tableScroll">
+                <div className="tableScroll" tabIndex={0} role="region" aria-label="Import preview (table)">
                   <table>
                     <caption className="visuallyHidden">First rows that will be imported</caption>
                     <thead>

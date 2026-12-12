@@ -80,7 +80,7 @@ function CarbonPrice({ year, totalKg, kgByMode, shipmentCount }) {
         </p>
       </div>
 
-      <div className="tableScroll">
+      <div className="tableScroll" tabIndex={0} role="region" aria-label="Carbon cost by shipping mode (table)">
         <table>
           <caption className="visuallyHidden">Carbon cost by shipping mode at ${price} per tonne</caption>
           <thead>

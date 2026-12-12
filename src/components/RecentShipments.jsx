@@ -32,7 +32,7 @@ function RecentShipments({ shipments }) {
         <h2 className="cardTitle">Recent shipments</h2>
         <Link to="/shipments">View all</Link>
       </div>
-      <div className="tableScroll">
+      <div className="tableScroll" tabIndex={0} role="region" aria-label="Recent shipments (table)">
         <table>
           <thead>
             <tr>
@@ -50,9 +50,10 @@ function RecentShipments({ shipments }) {
                 <td>{s.date}</td>
                 <td>{s.product}</td>
                 <td>{s.supplier}</td>
-                <td>{s.mode}</td>
-                <td>{s.co2eKg.toFixed(1)} kg</td>
-                <td>{s.source}</td>
+                {/* (Claude Code, agentic) changed: mode and source shown as chips */}
+                <td><span className={`modeChip mode${s.mode}`}>{s.mode}</span></td>
+                <td className="num">{s.co2eKg.toFixed(1)} kg</td>
+                <td><span className="sourceChip">{s.source}</span></td>
               </tr>
             ))}
           </tbody>

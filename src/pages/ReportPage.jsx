@@ -158,7 +158,7 @@ function ReportPage() {
 
             <section className="card">
               <h2 className="cardTitle">By shipping mode</h2>
-              <div className="tableScroll">
+              <div className="tableScroll" tabIndex={0} role="region" aria-label="Emissions by shipping mode (table)">
                 <table>
                   <thead>
                     <tr>
@@ -186,7 +186,7 @@ function ReportPage() {
             {/* (Claude Code, agentic) By supplier and every shipment, so the printed report is complete */}
             <section className="card">
               <h2 className="cardTitle">By supplier</h2>
-              <div className="tableScroll">
+              <div className="tableScroll" tabIndex={0} role="region" aria-label="Emissions by supplier (table)">
                 <table>
                   <thead>
                     <tr>
@@ -214,7 +214,7 @@ function ReportPage() {
 
             <section className="card">
               <h2 className="cardTitle">All shipments in {year}</h2>
-              <div className="tableScroll">
+              <div className="tableScroll" tabIndex={0} role="region" aria-label="All shipments in the report year (table)">
                 <table className="reportShipments">
                   <thead>
                     <tr>

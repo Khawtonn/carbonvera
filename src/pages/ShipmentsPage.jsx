@@ -183,7 +183,7 @@ function ShipmentsPage() {
           {shipments.length === 0 ? (
             <p className="normalText">No shipments yet. Add your first one above.</p>
           ) : (
-            <div className="tableScroll">
+            <div className="tableScroll" tabIndex={0} role="region" aria-label="Your shipments (table)">
               <table>
                 <thead>
                   <tr>
@@ -200,18 +200,20 @@ function ShipmentsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {shipments.map((s) => (
+                  {/* (Claude Code, agentic) changed: newest shipments first */}
+                  {[...shipments].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map((s) => (
                     <tr key={s.id}>
                       <td>{s.date}</td>
                       <td>{s.product}</td>
                       <td>{s.supplier}</td>
-                      <td>{s.mode}</td>
+                      {/* (Claude Code, agentic) changed: mode and source shown as chips */}
+                      <td><span className={`modeChip mode${s.mode}`}>{s.mode}</span></td>
                       <td>{s.weightKg} kg</td>
                       <td>{s.origin} → {s.destination}</td>
                       <td>{s.co2eKg == null ? "Pending" : `${s.co2eKg.toFixed(1)} kg`}</td>
-                      <td>{s.source}</td>
+                      <td><span className="sourceChip">{s.source}</span></td>
                       {/* Suggested by Claude: every row's button says "Delete", so aria-label tells screen reader users WHICH shipment (Day 17, Perceivable) */}
-                      <td><button type="button" onClick={() => deleteShipment(s.id)} aria-label={`Delete ${s.product} shipment from ${s.date}`}>Delete</button></td>
+                      <td><button type="button" className="dangerButton" onClick={() => deleteShipment(s.id)} aria-label={`Delete ${s.product} shipment from ${s.date}`}>Delete</button></td>
                     </tr>
                   ))}
                 </tbody>
